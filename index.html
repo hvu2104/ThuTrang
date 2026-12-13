@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ULIS LinkUp — Cổng kết nối học bổng và mạng lưới cựu sinh viên ULIS</title>
+<meta name="description" content="ULIS LinkUp: mảnh ghép kết nối sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN với học bổng, mentor và cộng đồng. Dự án học phần FLF1007 của Nhóm 125.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#18324B; --blue:#2D5875; --red:#B85C5C; --red-deep:#9E4848;
+  --beige:#F4F0E8; --beige-2:#E9E2D4; --paper:#FAFAF8; --ink:#24313D; --muted:#4E5C68;
+  --pale:#EEF2F5; --on-dark:#F4F0E8; --on-dark-muted:#C9D3DC;
+  --m:clamp(16px,3vw,44px); --max:1440px;
+  --f-display:"Playfair Display", Georgia, serif;
+  --f-text:"Be Vietnam Pro", system-ui, sans-serif;
+  --s-hero:clamp(40px,5.2vw,84px);
+  --s-h2:clamp(32px,3.8vw,60px);
+  --s-h3:clamp(20px,1.6vw,24px);
+  --s-body:17px; --s-small:14px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --header:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--s-body)/1.55 var(--f-text);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;line-height:1.05;color:var(--navy)}
+h2{font-size:var(--s-h2)}
+h3{font-size:var(--s-h3);font-family:var(--f-text);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+p{margin:0}
+::selection{background:var(--navy);color:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--m)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section{scroll-margin-top:var(--header)}
+.sec{padding:clamp(96px,12vw,180px) 0}
+.small{font-size:var(--s-small);color:var(--muted)}
+.demo-tag{display:inline-block;font-size:13px;font-weight:600;color:var(--red-deep);}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.55;max-width:46ch}
+
+/* ---------- the piece ---------- */
+.piece-clip{clip-path:url(#piece)}
+.bullet{width:18px;height:18px;flex:none;fill:var(--red);margin-top:4px}
+
+/* ---------- buttons: square body + round tab (the piece's tab) ---------- */
+.btn{--bg:var(--red-deep);--fg:#fff;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;
+  background:var(--bg);color:var(--fg);border:0;border-radius:0;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;
+  margin-right:14px;transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.btn::after{content:"";position:absolute;right:-12px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--bg);transition:transform .25s var(--ease),background-color .2s var(--ease)}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px)}
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(4px)}
+.btn:active{transform:translateY(0)}
+.btn.alt{--bg:var(--navy)}
+.btn.ghost{--bg:var(--beige-2);--fg:var(--navy)}
+.btn.light{--bg:var(--paper);--fg:var(--navy)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.btn .arr{transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.link{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.link:hover{color:var(--red-deep)}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;height:var(--header);background:transparent;transition:background-color .25s var(--ease),color .25s}
+.hdr.solid{background:var(--navy);color:var(--paper)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand svg{width:30px;height:30px}
+.brand .p1{fill:var(--red)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{position:relative;padding:10px 9px;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:9px;right:9px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .22s var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after,.nav a.active::after{transform:scaleX(1)}
+.nav a.active{font-weight:700}
+.hdr .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;width:48px;height:48px;cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .25s var(--ease),opacity .2s}
+.menu-btn span:nth-child(1){top:17px}.menu-btn span:nth-child(2){top:23px}.menu-btn span:nth-child(3){top:29px}
+.menu-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){opacity:0}
+.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:1240px){
+  .nav{display:none}
+  .hdr .btn{margin-left:auto}
+  .menu-btn{display:block;margin-left:0}
+}
+@media (max-width:600px){.hdr .btn{display:none}.menu-btn{margin-left:auto}
+  .menu-open .nav{display:flex;position:fixed;inset:var(--header) 0 0 0;flex-direction:column;gap:0;background:var(--navy);color:var(--paper);padding:24px var(--m);overflow:auto}
+  .menu-open .nav a{font-size:24px;padding:14px 0;font-family:var(--f-display)}
+  .menu-open .nav a::after{left:0;right:auto;width:60px}
+  .menu-open .hdr{background:var(--navy);color:var(--paper)}
+}
+
+/* ---------- hero ---------- */
+.hero{margin-top:calc(var(--header) * -1);padding:calc(var(--header) + 12px) 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:100svh}
+.hero-card{position:relative;z-index:2;background:var(--beige);display:flex;flex-direction:column;padding:clamp(28px,4vw,64px);padding-right:clamp(40px,5vw,80px)}
+.hero-card::after{content:"";position:absolute;right:-46px;top:50%;width:72px;height:72px;margin-top:-36px;border-radius:50%;background:var(--beige)}
+.hero-card::before{content:"";position:absolute;right:-14px;top:50%;width:30px;height:36px;margin-top:-18px;background:var(--beige)}
+.puzzle{width:100%;max-width:620px;height:auto;overflow:visible}
+.puzzle text{font:600 9px var(--f-text);fill:var(--paper);text-anchor:middle;pointer-events:none}
+.puzzle .pc{transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:center;cursor:pointer}
+.puzzle .pc:hover,.puzzle .pc:focus-visible{transform:translateY(-4px)}
+.puzzle .slot{fill:var(--beige-2)}
+.puzzle .missing{transform:translate(0,0)}
+.js .puzzle .missing.out{transform:translate(18px,-46px) rotate(-14deg)}
+.hero-title{margin-top:auto;padding-top:48px}
+.hero h1{font-size:clamp(34px,4.4vw,72px);line-height:1.02;letter-spacing:-.03em;max-width:none}
+@media (max-width:900px){.hero h1{font-size:8.6vw}}
+.hero .lead{margin-top:32px;color:var(--ink)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:36px}
+.hero-sub{margin-top:40px;font-family:var(--f-display);font-size:18px;font-weight:600;color:var(--blue)}
+.hero-photo{position:relative;overflow:hidden;background:var(--navy);min-height:520px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.hero-photo img.on{opacity:1}
+.hero-photo figcaption{position:absolute;left:0;bottom:0;padding:12px 18px 12px 64px;background:var(--navy);color:var(--on-dark);font-size:var(--s-small);max-width:80%}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:calc(var(--header) + 10px) 10px 10px;min-height:0}
+  .hero-photo{order:-1;min-height:34svh}
+  .hero-card{margin-top:-24px;padding:28px 22px 36px}
+  .hero-card::before,.hero-card::after{display:none}
+  .hero h1{max-width:none}
+  .hero-title{padding-top:32px}
+  .hero-photo figcaption{padding-left:18px}
+}
+
+/* ---------- about: inset navy panel, piece-shaped picture ---------- */
+.about{margin:0 20px;background:var(--navy);color:var(--on-dark);position:relative;overflow:hidden;min-height:105svh;display:grid;grid-template-columns:1fr minmax(300px,34%);gap:40px;padding:clamp(40px,4vw,64px)}
+.about h2{color:var(--on-dark);max-width:12ch}
+.about .story{margin-top:28px;max-width:44ch;color:var(--on-dark);font-size:18px}
+.about-pic{width:min(40vw,640px);aspect-ratio:1;margin:48px 0 -18%;}
+.about-pic img{width:100%;height:100%;object-fit:cover}
+.about-side{display:flex;flex-direction:column;gap:44px;padding-top:8px}
+.about-side h3{color:var(--paper);font-size:22px;margin-bottom:10px}
+.about-side p{color:var(--on-dark-muted);font-size:16px}
+.pillars{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.pillars li{display:flex;gap:14px}
+.pillars b{display:block;color:var(--paper)}
+.pillars span{color:var(--on-dark-muted);font-size:16px}
+.values{display:flex;gap:10px;flex-wrap:wrap}
+.values span{background:var(--blue);color:var(--paper);padding:8px 16px;font-weight:600;font-size:15px}
+@media (max-width:900px){
+  .about{margin:0 10px;grid-template-columns:1fr;padding:32px 22px;min-height:0}
+  .about-pic{width:86vw;margin:16px auto -22%}
+  .about-side{order:2}.about-pic{order:3}
+}
+
+/* ---------- survey ---------- */
+.survey-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:start}
+.tile{position:relative;padding:28px;display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}
+.tile .fig{font-family:var(--f-display);font-weight:800;line-height:1;letter-spacing:-.03em;font-size:clamp(56px,6vw,104px)}
+.tile p{font-size:17px;max-width:30ch}
+.t1{grid-column:1/7;height:min(68vh,640px);background:var(--red-deep);color:#fff}
+.t2{grid-column:7/10;margin-top:14vh;height:min(44vh,420px);background:var(--navy);color:var(--paper)}
+.t3{grid-column:10/13;margin-top:26vh;height:min(34vh,330px);background:var(--blue);color:var(--paper)}
+.t2 .fig,.t3 .fig{font-size:clamp(40px,3.6vw,64px)}
+.t2 p,.t3 p{font-size:16px}
+.survey-head{grid-column:7/13;grid-row:1;align-self:start;padding-top:4px;margin-left:12px}
+.survey-head h2{font-size:clamp(28px,2.6vw,40px);max-width:16ch}
+.survey-wrap{position:relative}
+.survey-more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px);margin-top:72px}
+.method{font-size:16px;max-width:52ch}
+.method p+p{margin-top:12px}
+.note{background:var(--beige);padding:18px 20px;font-size:15px;margin-top:20px}
+.bars h3{margin:0 0 16px;color:var(--navy)}
+.bars dl{margin:0 0 36px;display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline}
+.bar dt{font-size:16px}
+.bar dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;color:var(--navy)}
+.bar .track{grid-column:1/-1;height:12px;background:var(--pale)}
+.bar .fill{height:100%;background:var(--blue);transform-origin:left;transform:scaleX(var(--v))}
+.js .bars:not(.go) .fill{transform:scaleX(0)}
+.bars.go .fill{transition:transform 1s var(--ease)}
+.bars .bar.hl .fill{background:var(--red-deep)}
+.collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.collapse>div{overflow:hidden}
+.collapse.open{grid-template-rows:1fr}
+.toggle-row{margin-top:56px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+@media (max-width:900px){
+  .survey-grid{grid-template-columns:1fr 1fr;gap:6px}
+  .survey-head{grid-column:1/-1;grid-row:auto;margin:0 0 20px}
+  .t1{grid-column:1/-1;height:auto;min-height:56vw;margin:0}
+  .t2{grid-column:1;margin-top:0;height:auto;min-height:220px}
+  .t3{grid-column:2;margin-top:32px;height:auto;min-height:220px}
+  .tile{padding:20px}
+  .tile .fig{font-size:15vw}.t2 .fig,.t3 .fig{font-size:10vw}
+  .t2 p,.t3 p{font-size:15px}
+  .survey-more{grid-template-columns:1fr}
+}
+
+/* ---------- scholarship hub ---------- */
+.hub{background:var(--beige)}
+.hub-top{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,96px);align-items:end}
+.hub-top .lead{margin-top:24px}
+.finder{background:var(--navy);color:var(--paper);padding:28px}
+.finder h3{color:var(--paper);font-size:20px;margin-bottom:6px}
+.finder p.small{color:var(--on-dark-muted)}
+.finder-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.finder-row>span{font-size:15px;min-width:118px;color:var(--on-dark-muted)}
+.finder .chip{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--blue)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.finder .chip[aria-pressed=true]{background:var(--paper);color:var(--navy);box-shadow:none} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.finder-out{margin-top:18px;font-size:16px;min-height:26px}
+.finder-out b{font-family:var(--f-display);font-size:28px;color:#F0B3B3;margin-right:6px}
+.tools{margin-top:72px;display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center}
+.search{position:relative;display:flex;align-items:center;background:var(--paper);box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.search:focus-within{box-shadow:inset 0 0 0 2px var(--blue)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.search svg{position:absolute;left:18px;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2;transition:stroke .2s,transform .2s}
+.search:focus-within svg{stroke:var(--blue);transform:scale(1.1)}
+.search input{width:100%;height:56px;border:0;background:transparent;padding:0 52px 0 52px;font-size:17px;outline:none}
+.search .clear{position:absolute;right:6px;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:22px;color:var(--muted);display:none}
+.search.has .clear{display:block}
+.filters-btn{display:none}
+.filters{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:14px 36px}
+.fgroup{border:0;margin:0;padding:0;min-width:0}
+.fgroup legend{font-size:15px;font-weight:600;margin-bottom:8px;color:var(--navy);padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--paper);color:var(--ink);min-height:40px;padding:0 14px;font-size:15px;cursor:pointer;transition:background-color .18s,color .18s}
+.chip:hover{background:var(--beige-2)}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.result-bar{display:flex;justify-content:flex-start;align-items:baseline;margin:48px 0 8px;gap:16px;flex-wrap:wrap}
+.result-bar .count{font-family:var(--f-display);font-size:28px;color:var(--navy);font-weight:700}
+.sch-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;transition:opacity .2s}
+.sch-list.fading{opacity:0}
+.sch{position:relative;background:var(--paper);display:grid;grid-template-columns:1fr;border-left:6px solid var(--c,var(--navy));gap:18px;padding:24px 24px 22px;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.sch:hover,.sch:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(24,50,75,.45),inset 0 0 0 2px var(--blue)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.sch .ico{width:56px;height:56px}
+.sch .ico svg{width:56px;height:56px}
+.sch-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.sch h3{font-size:19px;color:var(--navy)}
+.sch h3 button{all:unset;cursor:pointer}
+.sch h3 button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sch .val{font-weight:700;white-space:nowrap;color:var(--navy);font-variant-numeric:tabular-nums}
+.sch .org{font-size:15px;color:var(--muted);margin-top:4px}
+.sch .who{font-size:15px;margin-top:10px;max-width:52ch}
+.sch-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.status{font-size:14px;font-weight:600;padding:5px 10px;background:var(--pale);color:var(--navy)}
+.status.open{background:#DDEBDD;color:#1F5130}
+.status.soon{background:#F6E0E0;color:var(--red-deep)}
+.status.closed{background:var(--beige-2);color:var(--ink)}
+.deadline{font-size:15px;color:var(--red-deep);font-weight:600}
+.sch .more{font-size:15px;font-weight:600;color:var(--blue);display:inline-flex;gap:6px;align-items:center}
+.sch .more .ar{display:inline-block;transition:transform .2s var(--ease)}
+.sch:hover .more .ar{transform:translateX(5px)}
+.save{border:0;background:var(--pale);color:var(--navy);cursor:pointer;min-height:40px;padding:0 14px;font-weight:600;font-size:14px;transition:background-color .2s,color .2s}
+.save:hover{background:var(--beige-2)}
+.save[aria-pressed=true]{background:var(--red-deep);color:#fff}
+.skel{background:var(--paper);height:178px;position:relative;overflow:hidden}
+.skel::after{content:"";position:absolute;inset:0;background:var(--beige-2);opacity:.6;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.25}to{opacity:.7}}
+.empty{grid-column:1/-1;background:var(--paper);padding:48px;text-align:left}
+.empty h3{color:var(--navy);margin-bottom:8px}
+.src-line{margin-top:28px;font-size:15px;color:var(--muted);max-width:75ch}
+/* calendar */
+.cal{margin-top:120px}
+.cal-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.cal-head h2{font-size:clamp(28px,2.8vw,44px)}
+.timeline{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
+@media (max-width:600px){.timeline{grid-template-columns:1fr 1fr}.month.none{display:none}.notify{grid-template-columns:1fr}}
+.month{background:var(--paper);min-height:150px;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.month.now{background:var(--navy);color:var(--paper)}
+.month b{font-size:14px}
+.month .yr{font-size:13px;color:var(--muted)}
+.month.now .yr{color:var(--on-dark-muted)}
+.dl{all:unset;cursor:pointer;display:block;font-size:13px;line-height:1.3;padding:6px 8px;background:var(--red-deep);color:#fff;transition:transform .2s}
+.dl:hover,.dl:focus-visible{transform:translateY(-2px)}
+.dl.est{background:var(--beige-2);color:var(--navy)}
+.notify{margin-top:40px;display:grid;grid-template-columns:1fr auto;gap:12px;max-width:640px}
+.notify input{height:56px;border:0;padding:0 18px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--beige-2)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.notify input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.notify .msg{grid-column:1/-1;font-size:15px;min-height:22px}
+.err{color:var(--red-deep)!important}
+.ok{color:#1F5130!important}
+@media (max-width:1100px){.sch-list{grid-template-columns:1fr}.hub-top{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .tools{grid-template-columns:1fr}
+  .filters-btn{display:inline-flex}
+  .filters{display:none;grid-template-columns:1fr;background:var(--paper);padding:20px}
+  .filters.open{display:grid}
+  .sch{padding:20px 18px}
+  .sch .ico,.sch .ico svg{width:44px;height:44px}
+  .sch-head{flex-direction:column;gap:4px}
+}
+
+/* ---------- band ---------- */
+.band{position:relative;height:min(78svh,760px);overflow:hidden;background:var(--navy)}
+.band img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.band-cap{background:var(--navy);color:var(--paper)}
+.band-cap .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:56px;padding-bottom:56px;align-items:center}
+.band-cap h2{color:var(--paper);font-size:clamp(30px,3.2vw,52px)}
+.band-cap p{color:var(--on-dark-muted);font-size:18px;max-width:44ch}
+@media (max-width:760px){.band{height:52svh}.band-cap .wrap{grid-template-columns:1fr}}
+
+/* ---------- mentors ---------- */
+.mentor-stage{display:grid;grid-template-columns:1fr 1fr;min-height:88svh;background:var(--pale)}
+.plate{display:grid;place-items:center;padding:40px}
+.plate-in{width:100%;max-width:600px;aspect-ratio:1;position:relative}
+.plate-in .mono{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:clamp(80px,10vw,170px);color:var(--paper);letter-spacing:-.04em;transition:background-color .4s,opacity .3s}
+.plate-in .mono span{transform:translate(-4%,6%)}
+.plate-in .topics{position:absolute;left:15%;right:15%;bottom:15%;padding:16px;background:rgba(24,50,75,.92);color:var(--paper);font-size:15px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.plate:hover .topics,.plate:focus-within .topics{opacity:1;transform:none}
+.mentor-info{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,64px);gap:32px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 18px}
+.tab{border:0;background:none;padding:8px 0;font-size:17px;font-weight:500;color:var(--muted);cursor:pointer;position:relative}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .22s var(--ease)}
+.tab:hover{color:var(--navy)}
+.tab[aria-selected=true]{color:var(--navy);font-weight:700}
+.tab[aria-selected=true]::after{transform:scaleX(1)}
+.m-name{font-size:clamp(32px,3vw,46px);margin-top:4px}
+.m-meta{margin-top:10px;color:var(--blue);font-weight:600}
+.m-desc{margin-top:24px;max-width:42ch}
+.m-facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.m-facts li{display:flex;gap:12px;font-size:16px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cell{border:0;min-height:72px;font-weight:600;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 24px;transition:background-color .2s,transform .2s}
+.cell:hover{transform:translateY(-3px)}
+.cell.c1{background:var(--red-deep);color:#fff}.cell.c1:hover{background:#8a3d3d}
+.cell.c2{background:var(--navy);color:var(--paper)}.cell.c2:hover{background:#0f2336}
+.roster{margin-top:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.r-item{border:0;background:var(--pale);text-align:left;padding:16px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:background-color .2s}
+.r-item:hover{background:var(--beige-2)}
+.r-item[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.r-item .av{width:44px;height:44px;flex:none;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.r-item b{display:block;font-size:15px;line-height:1.25}
+.r-item small{font-size:13px;opacity:.85}
+.reach{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,96px);margin-top:140px;align-items:start}
+.reach h2{font-size:clamp(28px,2.8vw,44px)}
+.reach .lead{margin-top:20px}
+.tpl{background:var(--beige);padding:28px}
+.tpl-text{white-space:pre-line;margin-top:18px;font-size:16px;background:var(--paper);padding:20px;min-height:220px}
+.tpl-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
+@media (max-width:1100px){.roster{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){
+  .mentor-stage{grid-template-columns:1fr}
+  .plate{padding:16px}
+  .cells{grid-template-columns:1fr}
+  .cell{min-height:60px}
+  .roster{grid-template-columns:1fr 1fr}
+  .reach{grid-template-columns:1fr;margin-top:96px}
+  .plate-in .topics{opacity:1;transform:none}
+}
+
+/* ---------- buddy & career: specimens on colour tiles ---------- */
+.bc{display:grid;grid-template-columns:3fr 9fr;gap:clamp(24px,4vw,64px)}
+.bc-head .lead{margin-top:20px;max-width:30ch}
+.bc-head .tabs{margin-top:28px;flex-direction:column;align-items:flex-start;gap:2px}
+.bc-head .btn{margin-top:28px}
+.bc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 10px;transition:opacity .2s}
+.bc-grid.fading{opacity:0}
+.spec{display:flex;flex-direction:column}
+.spec .tilebox{aspect-ratio:4/5;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%}
+.spec.wide{grid-column:span 2}
+.spec.wide .tilebox{aspect-ratio:8/5}
+.spec .tilebox svg{width:52%;height:auto;transition:transform .35s var(--ease)}
+.spec.wide .tilebox svg{width:30%}
+.spec .tilebox:hover svg,.spec .tilebox:focus-visible svg{transform:rotate(-8deg) scale(1.05)}
+.spec .tilebox .tag{position:absolute;left:16px;top:16px;font-size:14px;font-weight:600;color:inherit}
+.spec h3{margin-top:14px;font-size:19px;color:var(--navy)}
+.spec p{font-size:16px;color:var(--muted);margin-top:4px}
+.spec .meta{font-size:14px;margin-top:8px;color:var(--blue);font-weight:600}
+.f1{background:var(--navy);color:var(--paper)}.f1 svg{fill:var(--red)}
+.f2{background:var(--red-deep);color:#fff}.f2 svg{fill:var(--beige)}
+.f3{background:var(--beige-2);color:var(--navy)}.f3 svg{fill:var(--blue)}
+@media (max-width:980px){.bc{grid-template-columns:1fr}.bc-head .tabs{flex-direction:row}.bc-grid{grid-template-columns:1fr 1fr;gap:8px}.spec.wide{grid-column:1/-1;order:-1}}
+@media (max-width:420px){.spec h3{font-size:17px}.spec p{font-size:15px}}
+
+/* ---------- resources: two-column menu with piece bullets ---------- */
+.res{background:var(--beige)}
+.res-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px);align-items:end}
+.cat-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:40px;position:sticky;top:var(--header);background:var(--beige);padding:14px 0;z-index:5}
+.cat-links a{font-weight:600;color:var(--blue);text-decoration:none;font-size:16px}
+.cat-links a:hover{color:var(--red-deep);text-decoration:underline}
+.cat{scroll-margin-top:calc(var(--header) + 70px)}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;margin:88px 0 36px;gap:16px}
+.cat-h h3{font-family:var(--f-display);font-size:clamp(28px,3vw,46px);font-weight:700;color:var(--navy);letter-spacing:-.02em}
+.cat-h span{font-size:16px;color:var(--muted)}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:72px 1fr;gap:20px}
+.item .thumb{width:72px;height:72px}
+.item .thumb img{width:100%;height:100%;object-fit:cover}
+.item-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.item h4{margin:0;font-size:18px;font-weight:700;color:var(--navy)}
+.item .by{font-size:14px;color:var(--muted);white-space:nowrap}
+.item p{font-size:16px;margin-top:6px;max-width:44ch}
+.more-btn{border:0;background:none;padding:8px 0;margin-top:4px;cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.more-btn:hover{color:var(--red-deep)}
+.more-btn i{font-style:normal;transition:transform .2s}
+.more-btn[aria-expanded=true] i{transform:rotate(90deg)}
+.item ul{margin:6px 0 0;padding-left:18px;font-size:16px;max-width:46ch}
+.item li{margin-bottom:6px}
+@media (max-width:860px){.res-top,.items{grid-template-columns:1fr}.item{grid-template-columns:52px 1fr}.item .thumb{width:52px;height:52px}.item-h{flex-direction:column;gap:2px}}
+
+/* ---------- events ---------- */
+.ev{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,96px);align-items:start}
+.frame{position:sticky;top:calc(var(--header) + 40px);margin:40px 0}
+.frame-in{position:relative;width:100%;aspect-ratio:4/5;max-width:520px;cursor:pointer}
+.frame-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.frame-in img.on{opacity:1}
+.frame-cap{margin-top:16px;font-size:14px;color:var(--muted);max-width:520px}
+.ev-list{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:10px;transition:opacity .2s}
+.ev-list.fading{opacity:0}
+.evc{background:var(--pale);padding:26px 28px;display:block;transition:transform .2s var(--ease),background-color .2s}
+.evc:hover,.evc:focus-within{transform:translateY(-3px);background:var(--beige-2)}
+.evc .date{font-family:var(--f-display);color:var(--navy);line-height:1}
+.evc .date b{display:block;font-size:44px;font-weight:800}
+.evc .date span{font-size:15px;font-family:var(--f-text);font-weight:600}
+.evc h3{color:var(--navy);font-size:20px}
+.evc .where{font-size:15px;color:var(--blue);font-weight:600;margin-top:6px}
+.evc p{font-size:16px;margin-top:10px;max-width:56ch}
+.evc .act{margin-top:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+@media (max-width:860px){.ev{grid-template-columns:1fr}.frame{position:relative;top:0;margin:24px auto 0}.frame-in{width:72vw;margin:0 auto}.evc{grid-template-columns:1fr;gap:8px}.evc .date b{font-size:32px;display:inline;margin-right:8px}}
+
+/* ---------- team ---------- */
+.team{margin:0 20px;background:var(--beige);display:grid;grid-template-columns:1fr minmax(320px,40%);gap:48px;padding:clamp(40px,4vw,64px);overflow:hidden;min-height:100svh}
+.team .lead{margin-top:24px}
+.team-pic{width:min(38vw,600px);aspect-ratio:1;margin:56px 0 -20%}
+.team-pic img{width:100%;height:100%;object-fit:cover}
+.members{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mem{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;padding:10px 12px 10px 10px;background:var(--paper);transition:transform .2s var(--ease)}
+.mem:hover{transform:translateX(6px)}
+.mem .av{width:56px;height:56px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px;transition:filter .2s,transform .2s}
+.mem:hover .av{filter:brightness(1.15);transform:scale(1.05)}
+.mem b{display:block;color:var(--navy);font-size:17px}
+.mem span{font-size:15px;color:var(--muted)}
+.mem.lead-m{background:var(--navy)}
+.mem.lead-m b{color:var(--paper)}.mem.lead-m span{color:var(--on-dark-muted)}
+@media (max-width:900px){.team{margin:0 10px;grid-template-columns:1fr;padding:32px 20px;min-height:0}.team-pic{width:86vw;margin:24px auto -24%;order:3}}
+
+/* ---------- faq: tabbed index cards ---------- */
+.faq-wrap{max-width:980px;margin:0 auto}
+.faq-wrap h2{margin-bottom:72px}
+.cards{position:relative}
+.card{position:relative;margin-top:-8px;padding-top:40px}
+.card:first-child{margin-top:0}
+.card .tabcut{position:absolute;top:0;left:calc(var(--i) * 150px);width:200px;height:44px;background:var(--c);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%);display:flex;align-items:center;padding:0 22px;font-size:15px;font-weight:600;color:var(--fg)}
+.card .body{background:var(--c);color:var(--fg)}
+.card button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;padding:24px 28px;cursor:pointer;font-size:20px;font-weight:600;transition:opacity .2s}
+.card button:hover{opacity:.82}
+.card button:focus-visible{outline:3px solid var(--red);outline-offset:-6px}
+.card .pm{width:28px;height:28px;flex:none;position:relative}
+.card .pm::before,.card .pm::after{content:"";position:absolute;left:4px;right:4px;top:13px;height:2px;background:currentColor;transition:transform .25s var(--ease)}
+.card .pm::after{transform:rotate(90deg)}
+.card.open .pm::after{transform:rotate(0)}
+.card .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s var(--ease)}
+.card.open .ans{grid-template-rows:1fr}
+.card .ans>div{overflow:hidden}
+.card .ans p{padding:0 28px 30px;font-size:17px;max-width:60ch}
+@media (max-width:980px){.card .tabcut{left:calc(var(--i) * 40px);width:140px;font-size:14px;padding:0 16px}.card button{font-size:18px;padding:20px}.card .ans p{padding:0 20px 24px;font-size:16px}}
+
+/* ---------- contact: coupon ---------- */
+.coupon{position:relative;display:grid;grid-template-columns:46% 54%;background:var(--navy);color:var(--paper);
+  -webkit-mask:radial-gradient(circle 16px at 46% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 16px at 46% 100%,#0000 98%,#000) bottom/100% 51% no-repeat; /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+  mask:radial-gradient(circle 16px at 46% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 16px at 46% 100%,#0000 98%,#000) bottom/100% 51% no-repeat} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.coupon-l{padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-right:5px dotted var(--paper)}
+.coupon-l h2{color:var(--paper);font-size:clamp(30px,3vw,48px)}
+.coupon-l p{color:var(--on-dark-muted);font-size:16px;max-width:38ch}
+.contacts{display:grid;gap:10px;font-size:16px}
+.contacts a{color:var(--paper);font-weight:600}
+.coupon form{padding:clamp(32px,4vw,56px);display:grid;gap:10px;align-content:start}
+.field{display:grid;gap:4px}
+.field input,.field select,.field textarea{border:0;background:#24435f;color:var(--paper);min-height:54px;padding:14px 16px;font-size:16px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.field textarea{min-height:120px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#B5C2CE}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--paper)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.field.bad input,.field.bad textarea,.field.bad select{box-shadow:inset 0 0 0 2px #F0A0A0} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.field .hint{font-size:14px;min-height:0;color:#F6C2C2}
+.field label.vis{font-size:14px;color:var(--on-dark-muted)}
+.submit{border:0;min-height:56px;background:var(--red-deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer;transition:background-color .2s}
+.submit:hover{background:#8a3d3d}
+.form-msg{font-size:15px;min-height:22px}
+.form-msg.ok{color:#BFE3C6!important}
+@media (max-width:860px){
+  .coupon{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+  .coupon-l{border-right:0;border-bottom:5px dotted var(--paper)}
+}
+
+/* ---------- footer ---------- */
+.foot{background:var(--navy);color:var(--paper);padding:72px 0 40px}
+.mark{display:flex;align-items:flex-end;gap:4px;height:34svh;min-height:180px}
+.mark div{flex:1;display:flex;align-items:flex-end;justify-content:center;font-family:var(--f-display);font-weight:800;font-size:clamp(48px,9vw,150px);line-height:.85;color:var(--navy);padding-bottom:.08em;overflow:hidden}
+.mark div:nth-child(4n+1){background:var(--paper)}
+.mark div:nth-child(4n+2){background:var(--red)}
+.mark div:nth-child(4n+3){background:var(--beige)}
+.mark div:nth-child(4n){background:#7E9BB3}
+.foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:56px}
+.foot-col{grid-column:span 2}
+.foot-col.wide{grid-column:9/13}
+.foot h3{color:var(--paper);font-size:16px;margin-bottom:12px}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot a{color:var(--on-dark-muted);text-decoration:none;font-size:15px}
+.foot a:hover{color:var(--paper);text-decoration:underline}
+.foot .btn,.foot .btn:hover{color:var(--fg);text-decoration:none}
+.foot p{font-size:15px;color:var(--on-dark-muted)}
+.foot-last{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:56px;flex-wrap:wrap}
+.credits{font-size:13.5px;color:#AEBBC7;margin-top:40px;max-width:75ch}
+.credits a{font-size:13.5px}
+@media (max-width:860px){.foot-col{grid-column:span 6}.foot-col.wide{grid-column:1/-1}.mark{height:22svh}}
+
+/* ---------- back to top ---------- */
+.totop{position:fixed;right:20px;bottom:20px;z-index:40;width:52px;height:52px;border:0;background:var(--navy);color:var(--paper);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,background-color .2s;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--red-deep)}
+
+/* ---------- dialog ---------- */
+dialog{border:0;padding:0;max-width:min(760px,calc(100vw - 24px));width:100%;max-height:calc(100svh - 32px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+dialog::backdrop{background:rgba(24,50,75,.6)}
+dialog[open]{animation:dlg .26s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.dlg-head{background:var(--navy);color:var(--paper);padding:28px 32px 26px;position:sticky;top:0;z-index:2}
+.dlg-head h2{color:var(--paper);font-size:clamp(24px,2.4vw,34px);padding-right:48px}
+.dlg-head .org{color:var(--on-dark-muted);margin-top:8px;font-size:15px}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;background:var(--blue);color:#fff;font-size:24px;cursor:pointer;transition:background-color .2s}
+.x:hover{background:var(--red-deep)}
+.dlg-body{padding:28px 32px 32px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:28px}
+.facts div{background:var(--beige);padding:14px 16px}
+.facts small{display:block;font-size:13px;color:var(--muted)}
+.facts b{color:var(--navy);font-size:16px}
+.dlg-body h3{color:var(--navy);font-size:18px;margin:24px 0 10px}
+.dlg-body ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.dlg-body li{display:flex;gap:10px;font-size:16px}
+.check li input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}
+.check label{display:flex;gap:10px;cursor:pointer}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:14px 20px;margin-top:32px;align-items:center}
+.verified{font-size:14px;color:var(--muted);margin-top:18px}
+.mform{display:grid;gap:12px}
+.mform .field input,.mform .field select,.mform .field textarea{background:var(--pale);color:var(--ink)}
+.mform .field input::placeholder,.mform .field textarea::placeholder{color:#6B7782}
+.mform .field input:focus,.mform .field select:focus,.mform .field textarea:focus{box-shadow:inset 0 0 0 2px var(--blue)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.mform .field.bad input,.mform .field.bad select,.mform .field.bad textarea{box-shadow:inset 0 0 0 2px var(--red-deep)} /* taste-skill-ignore: focus ring, hover lift from brief, overlay, or notch mask */
+.mform .field .hint{color:var(--red-deep)}
+.mform .field label.vis{color:var(--ink);font-weight:600}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap}
+.radio-row label{display:flex;gap:8px;align-items:center;background:var(--pale);padding:10px 14px;cursor:pointer;font-size:15px}
+.radio-row input{accent-color:var(--navy)}
+@media (max-width:600px){.facts{grid-template-columns:1fr 1fr}.dlg-head,.dlg-body{padding-left:20px;padding-right:20px}}
+
+/* ---------- reveal ---------- */
+.js [data-r]{opacity:0;transform:translateY(24px)}
+.js [data-r].in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js [data-r]{opacity:1;transform:none}
+  .js .puzzle .missing.out{transform:none}
+  .band img{transform:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- the one shape: a jigsaw piece (tab on top and right, notch on left) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="piece" clipPathUnits="objectBoundingBox">
+      <path d="M.15,.15H.40C.42,.15 .42,.12 .40,.10C.36,.06 .40,0 .50,0C.60,0 .64,.06 .60,.10C.58,.12 .58,.15 .60,.15H.85V.40C.85,.42 .88,.42 .90,.40C.94,.36 1,.40 1,.50C1,.60 .94,.64 .90,.60C.88,.58 .85,.58 .85,.60V.85H.15V.60C.15,.58 .18,.58 .20,.60C.24,.64 .30,.60 .30,.50C.30,.40 .24,.36 .20,.40C.18,.42 .15,.42 .15,.40Z"/>
+    </clipPath>
+    <symbol id="pc" viewBox="0 0 100 100"><path d="M15,15H40C42,15 42,12 40,10C36,6 40,0 50,0C60,0 64,6 60,10C58,12 58,15 60,15H85V40C85,42 88,42 90,40C94,36 100,40 100,50C100,60 94,64 90,60C88,58 85,58 85,60V85H15V60C15,58 18,58 20,60C24,64 30,60 30,50C30,40 24,36 20,40C18,42 15,42 15,40Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ULIS LinkUp, về đầu trang">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pc" class="p1"/></svg>
+      ULIS LinkUp
+    </a>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính">
+      <a href="#top">Trang chủ</a>
+      <a href="#about">Về dự án</a>
+      <a href="#hoc-bong">Kho học bổng</a>
+      <a href="#mentor">Mentor Network</a>
+      <a href="#buddy">Buddy &amp; Career</a>
+      <a href="#tai-nguyen">Resource Center</a>
+      <a href="#su-kien">Workshop &amp; Events</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="btn" href="#hoc-bong">Khám phá cơ hội</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Mở menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-card">
+    <svg class="puzzle" id="puzzle" viewBox="-4 -4 318 108" role="img" aria-label="Bốn mảnh ghép nối nhau: Sinh viên, Mentor, Học bổng, Nghề nghiệp">
+      <g class="pc" tabindex="0"><use href="#pc" x="0" y="0" width="100" height="100" fill="#18324B"/><text x="57" y="55">Sinh viên</text></g>
+      <g class="pc" tabindex="0"><use href="#pc" x="70" y="0" width="100" height="100" fill="#2D5875"/><text x="127" y="55">Mentor</text></g>
+      <use href="#pc" x="140" y="0" width="100" height="100" class="slot"/>
+      <g class="pc missing out" id="missing" tabindex="0" aria-label="Mảnh ghép Học bổng"><use href="#pc" x="140" y="0" width="100" height="100" fill="#9E4848"/><text x="197" y="55">Học bổng</text></g>
+      <g class="pc" tabindex="0"><use href="#pc" x="210" y="0" width="100" height="100" fill="#7E9BB3"/><text x="267" y="55" style="fill:#18324B">Nghề nghiệp</text></g>
+    </svg>
+    <div class="hero-title">
+      <h1 id="h1">Mảnh ghép cho hành trình đại học</h1>
+      <p class="lead"><b>ULIS LinkUp</b> là nền tảng kết nối sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN với cơ hội học bổng, mạng lưới cố vấn và cộng đồng chia sẻ kinh nghiệm học tập, phát triển nghề nghiệp.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#hoc-bong">Khám phá học bổng <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn alt" href="#mentor">Kết nối Mentor</a>
+      </div>
+      <p class="hero-sub">One Community. More Opportunities. A Better Journey.</p>
+    </div>
+  </div>
+  <figure class="hero-photo" id="heroPhoto" style="margin:0">
+    <img class="on" src="assets/campus-road.jpg" width="1920" height="1080" alt="Lối đi trong khuôn viên Trường Đại học Ngoại ngữ, sinh viên đi bộ dưới hàng cây" data-cap="Khuôn viên Trường Đại học Ngoại ngữ – ĐHQGHN, Cầu Giấy">
+    <img src="assets/nha-noi-bo-a1.jpg" width="1920" height="1440" alt="Tòa nhà A1 của Trường Đại học Ngoại ngữ với hàng cọ phía trước" data-cap="Nhà A1, nơi đặt Phòng Đào tạo và Người học (phòng 106)" loading="lazy">
+    <img src="assets/ulis-khoaphap2.jpg" width="1920" height="1440" alt="Dãy nhà ba tầng bên hồ nước trong khuôn viên ULIS" data-cap="Một góc khuôn viên ULIS bên hồ nước" loading="lazy">
+    <img src="assets/students-in-hanoi-having-a-study-break.jpg" width="1920" height="1280" alt="Hai sinh viên ngồi nghỉ bên Hồ Gươm, phía xa là cầu Thê Húc" data-cap="Sinh viên Hà Nội nghỉ giữa giờ học bên Hồ Gươm" loading="lazy">
+    <figcaption id="heroCap">Khuôn viên Trường Đại học Ngoại ngữ – ĐHQGHN, Cầu Giấy</figcaption>
+  </figure>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<div class="sec" style="padding-bottom:0">
+<section class="about" id="about" aria-labelledby="about-h">
+  <div>
+    <h2 id="about-h" data-r>Cầu nối giữa các thế hệ ULISer</h2>
+    <p class="story" data-r style="--d:80ms">Thông tin học bổng nằm rải rác ở nhiều nơi, người đi trước thì khó tìm, và nhiều bạn chỉ biết đến một cơ hội khi hạn nộp đã qua. ULIS LinkUp ra đời để gom những mảnh rời ấy về một chỗ.</p>
+    <div class="about-pic piece-clip" data-r style="--d:160ms">
+      <img src="assets/students-in-hanoi-having-a-study-break.jpg" width="1920" height="1280" alt="Hai sinh viên ngồi trò chuyện bên hồ" loading="lazy" style="object-position:30% 50%">
+    </div>
+  </div>
+  <div class="about-side">
+    <div data-r style="--d:120ms">
+      <h3>Tầm nhìn</h3>
+      <p>Trở thành cầu nối cơ hội và tri thức giữa các thế hệ người học ULIS.</p>
+    </div>
+    <div data-r style="--d:200ms">
+      <h3>Sứ mệnh</h3>
+      <p>Tập trung thông tin, kết nối con người và đồng hành cùng sinh viên trong hành trình phát triển.</p>
+    </div>
+    <div data-r style="--d:280ms">
+      <h3>Ba trụ cột</h3>
+      <ul class="pillars">
+        <li><svg class="bullet" viewBox="0 0 100 100" aria-hidden="true"><use href="#pc"/></svg><div><b>Information Hub</b><span>Kho học bổng có nguồn, hạn nộp và checklist hồ sơ.</span></div></li>
+        <li><svg class="bullet" viewBox="0 0 100 100" aria-hidden="true"><use href="#pc"/></svg><div><b>Mentorship</b><span>Cố vấn 1:1 và nhóm nhỏ cùng cựu sinh viên, anh chị khóa trên.</span></div></li>
+        <li><svg class="bullet" viewBox="0 0 100 100" aria-hidden="true"><use href="#pc"/></svg><div><b>Community</b><span>Bạn đồng hành, giao lưu quốc tế, cơ hội nghề nghiệp.</span></div></li>
+      </ul>
+    </div>
+    <div class="values" data-r style="--d:360ms" aria-label="Giá trị cốt lõi"><span>Connect</span><span>Share</span><span>Grow</span></div>
+    <a class="btn" href="#khao-sat" data-r style="--d:420ms">Vì sao cần LinkUp</a>
+  </div>
+</section>
+</div>
+
+<!-- ============ SURVEY ============ -->
+<section class="sec" id="khao-sat" aria-labelledby="sv-h">
+  <div class="wrap survey-wrap">
+    <div class="survey-grid">
+      <div class="tile t1" data-r>
+        <span class="fig" data-count="73.8">73,8%</span>
+        <p>sinh viên được hỏi thiếu người đi trước hướng dẫn khi tìm và ứng tuyển học bổng.</p>
+      </div>
+      <div class="survey-head" data-r style="--d:80ms"><h2 id="sv-h">Điều sinh viên ULIS đang thiếu</h2></div>
+      <div class="tile t2" data-r style="--d:120ms">
+        <span class="fig" data-count="71.3">71,3%</span>
+        <p>chưa rõ tiêu chí hoặc cách chuẩn bị hồ sơ, bài luận.</p>
+      </div>
+      <div class="tile t3" data-r style="--d:200ms">
+        <span class="fig" data-count="62.5">62,5%</span>
+        <p>gặp khó khăn vì thông tin phân tán.</p>
+      </div>
+    </div>
+    <div class="toggle-row" data-r>
+      <button class="btn alt" id="svBtn" aria-expanded="false" aria-controls="svMore">Xem kết quả khảo sát</button>
+      <p class="small">Khảo sát của Nhóm 125 với 80 sinh viên ULIS, chủ yếu năm nhất và năm hai.</p>
+    </div>
+    <div class="collapse" id="svMore"><div>
+      <div class="survey-more">
+        <div class="method">
+          <h3 style="color:var(--navy);margin-bottom:12px">Phương pháp</h3>
+          <p>Khảo sát do Nhóm 125 thực hiện với 80 sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN, lực lượng tham gia chủ yếu là sinh viên năm nhất và năm hai.</p>
+          <p>Mục đích: tìm hiểu thực trạng tiếp cận học bổng, những khó khăn khi ứng tuyển, nhu cầu cố vấn và mong muốn kết nối.</p>
+          <p class="note">Đây là khảo sát do nhóm thực hiện với 80 sinh viên ULIS, không phải khảo sát đại diện chính thức cho toàn trường. Một số câu hỏi cho phép chọn nhiều phương án nên tổng tỷ lệ có thể vượt 100%.</p>
+        </div>
+        <div class="bars" id="bars">
+          <h3>Khó khăn khi tìm học bổng</h3>
+          <dl>
+            <div class="bar hl" style="--v:.738"><dt>Thiếu người đi trước hướng dẫn</dt><dd>73,8%</dd><div class="track"><div class="fill"></div></div></div>
+            <div class="bar" style="--v:.713"><dt>Chưa rõ tiêu chí, cách chuẩn bị hồ sơ và bài luận</dt><dd>71,3%</dd><div class="track"><div class="fill"></div></div></div>
+            <div class="bar" style="--v:.625"><dt>Thông tin phân tán</dt><dd>62,5%</dd><div class="track"><div class="fill"></div></div></div>
+            <div class="bar" style="--v:.363"><dt>Biết học bổng khi đã sát hoặc quá hạn nộp</dt><dd>36,3%</dd><div class="track"><div class="fill"></div></div></div>
+          </dl>
+          <h3>Hình thức hỗ trợ mong muốn</h3>
+          <dl>
+            <div class="bar hl" style="--v:.60"><dt>Cố vấn trực tiếp 1:1</dt><dd>60%</dd><div class="track"><div class="fill"></div></div></div>
+            <div class="bar" style="--v:.55"><dt>Cố vấn nhóm nhỏ</dt><dd>55%</dd><div class="track"><div class="fill"></div></div></div>
+            <div class="bar" style="--v:.488"><dt>Cộng đồng, mạng lưới trực tuyến</dt><dd>48,8%</dd><div class="track"><div class="fill"></div></div></div>
+          </dl>
+          <h3>Kênh cập nhật học bổng</h3>
+          <dl>
+            <div class="bar hl" style="--v:.788"><dt>Fanpage, website chính thức của trường hoặc khoa</dt><dd>78,8%</dd><div class="track"><div class="fill"></div></div></div>
+            <div class="bar" style="--v:.525"><dt>Nhóm sinh viên trên Facebook, Zalo</dt><dd>52,5%</dd><div class="track"><div class="fill"></div></div></div>
+            <div class="bar" style="--v:.363"><dt>Bạn bè, thầy cô giới thiệu</dt><dd>36,3%</dd><div class="track"><div class="fill"></div></div></div>
+          </dl>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ SCHOLARSHIP HUB ============ -->
+<section class="sec hub" id="hoc-bong" aria-labelledby="hb-h">
+  <div class="wrap">
+    <div class="hub-top">
+      <div>
+        <h2 id="hb-h" data-r>Kho học bổng ULIS</h2>
+        <p class="lead" data-r style="--d:80ms">Các chương trình lấy từ chuyên mục Học bổng của Phòng Đào tạo và Người học, kèm điều kiện, hồ sơ, hạn nộp và đường dẫn đến thông báo gốc.</p>
+      </div>
+      <div class="finder" data-r style="--d:140ms" aria-labelledby="fd-h">
+        <h3 id="fd-h">Tìm mảnh ghép học bổng của bạn</h3>
+        <p class="small">Chọn năm học và kết quả học tập, kho sẽ lọc ra các chương trình bạn đủ điều kiện xét.</p>
+        <div class="finder-row" role="group" aria-label="Năm học"><span>Bạn đang học</span>
+          <button class="chip" data-year="1" aria-pressed="false">Năm 1</button><button class="chip" data-year="2" aria-pressed="false">Năm 2</button><button class="chip" data-year="3" aria-pressed="false">Năm 3</button><button class="chip" data-year="4" aria-pressed="false">Năm 4</button>
+        </div>
+        <div class="finder-row" role="group" aria-label="Kết quả học tập"><span>Học lực năm trước</span>
+          <button class="chip" data-level="1" aria-pressed="false">Khá</button><button class="chip" data-level="2" aria-pressed="false">Giỏi</button><button class="chip" data-level="3" aria-pressed="false">GPA trên 3.2</button>
+        </div>
+        <div class="finder-row" role="group" aria-label="Hoàn cảnh"><span>Hoàn cảnh</span>
+          <button class="chip" data-hard="1" aria-pressed="false">Có khó khăn cần hỗ trợ</button>
+        </div>
+        <p class="finder-out" id="finderOut" aria-live="polite">Chọn ít nhất một mục để bắt đầu.</p>
+      </div>
+    </div>
+
+    <div class="tools">
+      <label class="search" id="searchBox">
+        <span class="sr">Tìm học bổng</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Tên học bổng, quốc gia, đơn vị cấp…" autocomplete="off">
+        <button class="clear" id="qClear" type="button" aria-label="Xóa từ khóa">×</button>
+      </label>
+      <button class="btn ghost filters-btn" id="filtersBtn" aria-expanded="false" aria-controls="filters">Bộ lọc</button>
+      <div class="filters" id="filters">
+        <fieldset class="fgroup"><legend>Loại học bổng</legend><div class="chips" data-f="type"></div></fieldset>
+        <fieldset class="fgroup"><legend>Quốc gia</legend><div class="chips" data-f="country"></div></fieldset>
+        <fieldset class="fgroup"><legend>Trạng thái</legend><div class="chips" data-f="status"></div></fieldset>
+        <fieldset class="fgroup"><legend>Đã lưu</legend><div class="chips"><button class="chip" id="savedOnly" aria-pressed="false">Chỉ học bổng đã lưu</button></div></fieldset>
+      </div>
+    </div>
+
+    <div class="result-bar"><span class="count" id="count" aria-live="polite"></span><button class="link" id="resetAll" style="background:none;border:0;cursor:pointer;font-size:16px">Xóa tất cả bộ lọc</button></div>
+    <ul class="sch-list" id="schList" aria-live="polite"></ul>
+    <p class="src-line">Nguồn: <a class="link" href="https://student.ulis.vnu.edu.vn/chuyenmuc/nguoi-hoc/hoc-bong/" target="_blank" rel="noopener">student.ulis.vnu.edu.vn, chuyên mục Học bổng</a>. Trạng thái tính theo hạn nộp ghi trong thông báo gốc; mốc "dự kiến" là ước tính theo chu kỳ năm trước, cần đối chiếu thông báo mới.</p>
+
+    <div class="cal" id="lich">
+      <div class="cal-head">
+        <h2 data-r>Lịch hạn nộp</h2>
+        <p class="small" data-r style="--d:80ms">Ô đỏ: hạn nộp trong thông báo gốc. Ô sáng: đợt dự kiến mở lại.</p>
+      </div>
+      <div class="timeline" id="timeline" aria-label="Lịch hạn nộp học bổng theo tháng"></div>
+      <form class="notify" id="notify" novalidate>
+        <label class="sr" for="nEmail">Email nhận nhắc hạn nộp</label>
+        <input id="nEmail" type="email" placeholder="Email của bạn để nhận nhắc hạn nộp" required>
+        <button class="btn alt" type="submit">Nhận thông báo</button>
+        <p class="msg" id="nMsg" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND ============ -->
+<div class="band" aria-hidden="false">
+  <img id="bandImg" src="assets/red-jigsaw-puzzle-piece-on-green-pieces.jpg" width="1920" height="1440" alt="Một mảnh ghép đỏ nằm giữa những mảnh ghép xanh" loading="lazy">
+</div>
+<div class="band-cap">
+  <div class="wrap">
+    <h2 data-r>Mỗi người đi trước là một mảnh ghép</h2>
+    <p data-r style="--d:80ms">Hồ sơ đủ giấy tờ chưa chắc đã đủ. Điều 73,8% bạn được hỏi còn thiếu là một người đã từng đi qua con đường ấy.</p>
+  </div>
+</div>
+
+<!-- ============ MENTOR ============ -->
+<section class="sec" id="mentor" aria-labelledby="mt-h">
+  <div class="wrap">
+    <h2 id="mt-h" data-r style="margin-bottom:48px">Mentor Network</h2>
+    <div class="mentor-stage" data-r>
+      <div class="plate" tabindex="0" aria-label="Chủ đề mentor hỗ trợ">
+        <div class="plate-in">
+          <div class="mono piece-clip" id="mMono"><span id="mInit">NA</span></div>
+          <div class="topics" id="mTopics"></div>
+        </div>
+      </div>
+      <div class="mentor-info">
+        <div class="tabs" role="tablist" aria-label="Lĩnh vực" id="mTabs"></div>
+        <div>
+          <span class="demo-tag">Hồ sơ minh họa (Demo), chưa phải mentor đã xác minh</span>
+          <h3 class="m-name" id="mName" style="font-family:var(--f-display);font-weight:700;color:var(--navy);letter-spacing:-.02em"></h3>
+          <p class="m-meta" id="mMeta"></p>
+          <p class="m-desc" id="mDesc"></p>
+          <ul class="m-facts" id="mFacts"></ul>
+        </div>
+        <div class="cells">
+          <button class="cell c1" id="mConnect">Kết nối ngay <span aria-hidden="true">→</span></button>
+          <button class="cell c2" id="mProfile">Xem hồ sơ đầy đủ <span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="roster" id="roster" aria-label="Danh sách mentor"></div>
+
+    <div class="reach">
+      <div>
+        <h2 data-r>How to Reach Out</h2>
+        <p class="lead" data-r style="--d:80ms">Lần đầu nhắn cho một anh chị khóa trên thường là phần khó nhất. Đây là bốn mẫu tin nhắn lịch sự, sửa lại cho đúng giọng của bạn rồi gửi.</p>
+      </div>
+      <div class="tpl" data-r style="--d:120ms">
+        <div class="tabs" role="tablist" aria-label="Loại tin nhắn" id="tplTabs"></div>
+        <div style="display:flex;gap:8px;margin-top:16px" role="group" aria-label="Ngôn ngữ">
+          <button class="chip" data-lang="vi" aria-pressed="true">Tiếng Việt</button><button class="chip" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <p class="tpl-text" id="tplText"></p>
+        <div class="tpl-foot"><span class="small" id="copyMsg" aria-live="polite">Thay phần trong [ngoặc vuông] bằng thông tin của bạn.</span><button class="btn alt" id="copyBtn">Sao chép mẫu</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUDDY & CAREER ============ -->
+<section class="sec" id="buddy" aria-labelledby="bc-h" style="padding-top:0">
+  <div class="wrap bc">
+    <div class="bc-head">
+      <h2 id="bc-h" data-r>Buddy &amp; Career</h2>
+      <p class="lead" data-r style="--d:80ms">Tìm bạn cùng mục tiêu, giao lưu với sinh viên quốc tế và theo dõi cơ hội thực tập, việc làm.</p>
+      <div class="tabs" role="tablist" aria-label="Nhóm nội dung" id="bcTabs">
+        <button class="tab" role="tab" aria-selected="true" data-k="buddy">Study Buddy</button>
+        <button class="tab" role="tab" aria-selected="false" data-k="intl">International Connection</button>
+        <button class="tab" role="tab" aria-selected="false" data-k="career">Career Opportunities</button>
+      </div>
+      <a class="btn" href="#lien-he" id="bcCta">Đăng tin tìm Buddy</a>
+      <p class="small" style="margin-top:20px">Các bài đăng là nội dung minh họa (Demo).</p>
+    </div>
+    <div class="bc-grid" id="bcGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="sec res" id="tai-nguyen" aria-labelledby="rs-h">
+  <div class="wrap">
+    <div class="res-top">
+      <h2 id="rs-h" data-r>Resource Center</h2>
+      <p class="lead" data-r style="--d:80ms">Kinh nghiệm chọn học bổng, viết hồ sơ, học tập và định hướng nghề nghiệp, viết gọn để đọc trong năm phút.</p>
+    </div>
+    <nav class="cat-links" aria-label="Danh mục tài liệu" id="catLinks"></nav>
+    <div id="resList"></div>
+  </div>
+</section>
+
+<!-- ============ EVENTS ============ -->
+<section class="sec" id="su-kien" aria-labelledby="ev-h">
+  <div class="wrap ev">
+    <div>
+      <h2 id="ev-h" data-r>Workshop &amp; Events</h2>
+      <div class="frame">
+        <div class="frame-in piece-clip" id="frame" role="button" tabindex="0" aria-label="Ảnh tiếp theo">
+          <img class="on" src="assets/nha-noi-bo-a1.jpg" width="1920" height="1440" alt="Tòa nhà A1, ULIS" loading="lazy" data-cap="Nhà A1, nơi diễn ra phần lớn hoạt động tư vấn" style="object-position:62% 50%">
+          <img src="assets/ulis-khoaphap2.jpg" width="1920" height="1440" alt="Dãy nhà bên hồ nước tại ULIS" loading="lazy" data-cap="Khuôn viên ULIS bên hồ" style="object-position:40% 50%">
+          <img src="assets/campus-road.jpg" width="1920" height="1080" alt="Đường nội bộ trong khuôn viên ULIS" loading="lazy" data-cap="Đường vào khu giảng đường" style="object-position:45% 50%">
+          <img src="assets/red-jigsaw-puzzle-pieces.jpg" width="1920" height="1440" alt="Những mảnh ghép đỏ rải trên mặt bàn gỗ" loading="lazy" data-cap="Mỗi buổi gặp là một mảnh ghép mới">
+        </div>
+        <p class="frame-cap" id="frameCap" aria-live="polite">Nhà A1, nơi diễn ra phần lớn hoạt động tư vấn</p>
+      </div>
+    </div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Thời gian" id="evTabs">
+        <button class="tab" role="tab" aria-selected="true" data-k="up">Sắp diễn ra</button>
+        <button class="tab" role="tab" aria-selected="false" data-k="past">Đã tổ chức</button>
+      </div>
+      <ul class="ev-list" id="evList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section class="team" id="doi-ngu" aria-labelledby="tm-h">
+  <div>
+    <h2 id="tm-h" data-r>Nhóm 125 thực hiện</h2>
+    <p class="lead" data-r style="--d:80ms">Bảy thành viên học phần FLF1007 – Công nghệ thông tin và truyền thông, Trường Đại học Ngoại ngữ – ĐHQGHN. Phân công cụ thể sẽ được cập nhật khi nhóm thống nhất.</p>
+    <div class="team-pic piece-clip" data-r style="--d:160ms">
+      <img src="assets/ulis-khoaphap2.jpg" width="1920" height="1440" alt="Khuôn viên Trường Đại học Ngoại ngữ" loading="lazy">
+    </div>
+  </div>
+  <ul class="members" id="members"></ul>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq" aria-labelledby="fq-h">
+  <div class="wrap faq-wrap">
+    <h2 id="fq-h" data-r>Câu hỏi thường gặp</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="lien-he" aria-labelledby="ct-h" style="padding-bottom:clamp(96px,12vw,180px)">
+  <div class="wrap">
+    <div class="coupon" data-r>
+      <div class="coupon-l">
+        <div>
+          <h2 id="ct-h">Góp một mảnh ghép</h2>
+          <p style="margin-top:16px">Góp ý, đề xuất học bổng mới, hay muốn trở thành mentor: gửi cho nhóm ở đây. Họ tên có thể để trống nếu bạn muốn góp ý ẩn danh.</p>
+        </div>
+        <div class="contacts">
+          <span>Trần Thu Trang, Trưởng nhóm</span>
+          <a href="mailto:thutrangtran2207@gmail.com">thutrangtran2207@gmail.com</a>
+          <a href="tel:0965383913">0965 383 913</a>
+          <span style="color:var(--on-dark-muted)">Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</span>
+        </div>
+      </div>
+      <form id="contact" novalidate>
+        <div class="field"><label class="sr" for="cName">Họ tên (không bắt buộc)</label><input id="cName" placeholder="Họ tên (không bắt buộc)" autocomplete="name"></div>
+        <div class="field"><label class="sr" for="cEmail">Email</label><input id="cEmail" type="email" placeholder="Email *" required autocomplete="email"><span class="hint"></span></div>
+        <div class="field"><label class="sr" for="cTopic">Chủ đề</label>
+          <select id="cTopic" required><option value="">Chủ đề *</option><option>Góp ý về website</option><option>Đề xuất, cập nhật học bổng</option><option>Đăng ký làm mentor</option><option>Đăng tin tìm Buddy</option><option>Khác</option></select><span class="hint"></span></div>
+        <div class="field"><label class="sr" for="cMsg">Nội dung</label><textarea id="cMsg" placeholder="Nội dung *" required></textarea><span class="hint"></span></div>
+        <button class="submit" type="submit">Gửi cho Nhóm 125</button>
+        <p class="form-msg" id="cOut" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="mark" aria-label="ULIS LinkUp" role="img">
+      <div style="height:78%">L</div><div style="height:100%">i</div><div style="height:66%">n</div><div style="height:88%">k</div><div style="height:72%">U</div><div style="height:94%">p</div>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col"><h3>Khám phá</h3><ul><li><a href="#hoc-bong">Kho học bổng</a></li><li><a href="#lich">Lịch hạn nộp</a></li><li><a href="#khao-sat">Kết quả khảo sát</a></li></ul></div>
+      <div class="foot-col"><h3>Kết nối</h3><ul><li><a href="#mentor">Mentor Network</a></li><li><a href="#buddy">Buddy &amp; Career</a></li><li><a href="#su-kien">Sự kiện</a></li></ul></div>
+      <div class="foot-col"><h3>Dự án</h3><ul><li><a href="#about">Về ULIS LinkUp</a></li><li><a href="#doi-ngu">Nhóm 125</a></li><li><a href="#faq">Câu hỏi thường gặp</a></li></ul></div>
+      <div class="foot-col"><h3>Nguồn chính thức</h3><ul><li><a href="https://student.ulis.vnu.edu.vn/chuyenmuc/nguoi-hoc/hoc-bong/" target="_blank" rel="noopener">Chuyên mục Học bổng ULIS</a></li><li><a href="https://student.ulis.vnu.edu.vn/" target="_blank" rel="noopener">Phòng Đào tạo và Người học</a></li></ul></div>
+      <div class="foot-col wide">
+        <h3>ULIS LinkUp: The Missing Piece</h3>
+        <p>Cổng kết nối Học bổng &amp; Mạng lưới Cựu sinh viên ULIS. Nhóm 125, học phần FLF1007 Công nghệ thông tin và truyền thông, Trường Đại học Ngoại ngữ – ĐHQGHN.</p>
+        <p style="margin-top:10px"><a href="mailto:thutrangtran2207@gmail.com">thutrangtran2207@gmail.com</a></p>
+        <p style="margin-top:6px">Kênh Facebook, TikTok sẽ hiển thị khi nhóm xác nhận đường dẫn.</p>
+      </div>
+    </div>
+    <div class="foot-last">
+      <p>An academic project developed by ULIS students. © 2026 Nhóm 125.</p>
+      <a class="btn light" href="#top">Về đầu trang</a>
+    </div>
+    <p class="credits">Ảnh: "Trường Đại học Ngoại ngữ, ĐHQGHN" của choi kwangmo (CC0); "Ulis.khoaphap2" của ULIS – VNU (CC BY-SA 3.0); "Nhà nội bộ A1" của Nlngchuong (CC BY-SA 4.0); "Students in Hanoi having a study break" của Melindapsy (CC BY-SA 4.0); "Red jigsaw puzzle pieces" và "Red jigsaw puzzle piece on green pieces" của Profpcde (CC0). Tất cả qua <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Trang không sử dụng logo hay tuyên bố bảo trợ của Nhà trường.</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Về đầu trang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const fmt=d=>d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pieceSvg=(fill)=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pc" fill="${fill}"/></svg>`;
+const BASE='https://student.ulis.vnu.edu.vn/';
+
+/* ---------------- data: scholarships (from student.ulis.vnu.edu.vn, Học bổng) ---------------- */
+const SCH=[
+ {id:'yamada',name:'Học bổng Yamada 2026–2027',org:'Quỹ Yamada, Nhật Bản',type:'Doanh nghiệp, tổ chức',country:'Nhật Bản',value:'200 USD',slots:'06 suất',
+  who:'Sinh viên học lực khá trở lên, rèn luyện tốt trở lên năm 2025–2026.',years:[1,2,3,4],level:1,hard:false,posted:'2026-12-08',deadline:'2026-12-11',time:'17h00',cycle:12,
+  cond:['Kết quả học tập loại khá trở lên, rèn luyện loại tốt trở lên năm học 2025–2026.','Ưu tiên cán bộ lớp, Đoàn – Hội, tham gia nghiên cứu khoa học, hoạt động cộng đồng, có hoàn cảnh khó khăn.'],
+  docs:['Bảng điểm năm học 2025–2026 có xác nhận của đơn vị đào tạo','Bản tự giới thiệu theo mẫu (Phụ lục 1)','Bài viết tìm hiểu về Quỹ Yamada (1–2 trang A4, khuyến khích dịch sang tiếng Anh hoặc tiếng Nhật)','Bài phát biểu cảm tưởng khi được xét học bổng (1–2 trang A4)','Bản sao chứng nhận thành tích, hoạt động (nếu có)','Gộp thành 01 file PDF, đặt tên theo họ tên'],
+  how:'Nộp bản mềm qua biểu mẫu trực tuyến trong thông báo.',slug:'thong-bao-chuong-trinh-hoc-bong-yamada-nhat-ban-nam-hoc-2026-2027/'},
+ {id:'mitsubishi',name:'Học bổng Mitsubishi 2026–2027',org:'Quỹ Mitsubishi, Nhật Bản',type:'Doanh nghiệp, tổ chức',country:'Nhật Bản',value:'1.200 USD/năm',slots:'01 suất',
+  who:'Sinh viên chính quy năm 3, năm 4, học lực giỏi trở lên.',years:[3,4],level:2,hard:false,posted:'2026-11-05',deadline:'2026-11-11',time:'17h00',cycle:11,
+  cond:['Sinh viên đại học chính quy, toàn thời gian, năm thứ 3 hoặc thứ 4.','Học tập loại giỏi trở lên, rèn luyện loại tốt trở lên năm 2025–2026.','Ưu tiên bạn muốn làm việc tại Nhật Bản hoặc doanh nghiệp Nhật, đang học tiếng Nhật, nghiên cứu Nhật Bản hoặc định học sau đại học tại Nhật.'],
+  docs:['Bản thông tin sinh viên bằng tiếng Anh, có ảnh màu (theo mẫu của Quỹ)','Bản tự giới thiệu bằng tiếng Việt, có ảnh (theo mẫu)','Bảng điểm 2025–2026 bằng tiếng Anh có xác nhận','Bản photo chứng nhận thành tích, hoạt động (nếu có)','Xếp theo thứ tự, đựng trong túi hồ sơ ghi đủ thông tin'],
+  how:'Nộp bản cứng tại Phòng Đào tạo và Người học, phòng 106 nhà A1.',slug:'thong-bao-hoc-bong-mitsubishi-nhat-ban-nam-hoc-2026-2027/'},
+ {id:'nghiluc',name:'Học bổng Nghị lực ĐHQGHN 2026–2027',org:'Đại học Quốc gia Hà Nội',type:'Khuyến khích và tài trợ của trường',country:'Việt Nam',value:'10.000.000 đ',slots:'02 suất',
+  who:'Sinh viên gặp thiên tai, tai nạn, bệnh hiểm nghèo, mất nguồn nuôi dưỡng hoặc hoàn cảnh đặc biệt.',years:[1,2,3,4],level:0,hard:true,posted:'2026-10-15',deadline:'2026-10-19',time:'12h00',cycle:10,
+  cond:['Sinh viên ĐHQGHN gặp thiên tai, tai nạn, bệnh hiểm nghèo, mất nguồn nuôi dưỡng chính hoặc hoàn cảnh đặc biệt khác cần hỗ trợ để tiếp tục học.','Chưa nhận học bổng ngoài ngân sách khác trong năm học 2026–2027.'],
+  docs:['Bản tự giới thiệu hoặc đơn đề nghị theo mẫu, nêu rõ hoàn cảnh và nhu cầu hỗ trợ','Minh chứng về hoàn cảnh (nếu có)','Minh chứng thành tích học tập, hoạt động xã hội (nếu có)','Scan thành 01 file PDF, tên file là họ tên'],
+  how:'Nộp bản mềm qua đường link trong thông báo.',slug:'thong-bao-chuong-trinh-hoc-bong-nghi-luc-dhqghn-nam-hoc-2026-2027/'},
+ {id:'posco',name:'Học bổng Posco 2026–2027',org:'Quỹ Posco, Hàn Quốc',type:'Doanh nghiệp, tổ chức',country:'Hàn Quốc',value:'1.000 USD/năm',slots:'01 chính thức, 01 dự bị',
+  who:'Sinh viên năm 2, 3, 4 có kết quả học tập từ 3.0, rèn luyện tốt trở lên.',years:[2,3,4],level:2,hard:false,posted:'2026-10-05',deadline:'2026-10-09',time:'15h00',cycle:10,
+  cond:['Sinh viên năm thứ 2, 3, 4, kết quả học tập từ 3.0 trở lên, rèn luyện tốt trở lên năm 2025–2026.','Ưu tiên tham gia nghiên cứu khoa học, Đoàn – Hội, hoạt động xã hội, có hoàn cảnh khó khăn.','Chưa nhận học bổng ngoài ngân sách nào trong năm học 2026–2027.'],
+  docs:['Bảng điểm 2025–2026 có xác nhận','Bản tự giới thiệu có ảnh, bằng tiếng Việt','Application Form bằng tiếng Anh','Căn cước công dân','Thẻ sinh viên','Tài liệu chứng minh thành tích (nếu có)'],
+  how:'Nộp bản cứng tại phòng 106 nhà A1, chuẩn bị bản mềm khi có yêu cầu.',slug:'thong-bao-chuong-trinh-hoc-bong-posco-han-quoc-nam-hoc-2026-2027/'},
+ {id:'ponychung',name:'Học bổng Pony Chung 2026–2027',org:'Quỹ Pony Chung, Hàn Quốc',type:'Doanh nghiệp, tổ chức',country:'Hàn Quốc',value:'600 USD/năm',slots:'06 suất',
+  who:'Sinh viên học lực giỏi, rèn luyện tốt; 02 suất dành cho Khoa NN&VH Hàn Quốc.',years:[1,2,3,4],level:2,hard:false,posted:'2026-09-22',deadline:'2026-09-29',time:'11h30',cycle:9,
+  cond:['Học tập loại giỏi trở lên, rèn luyện loại tốt trở lên năm 2025–2026.','Ưu tiên nghiên cứu khoa học, Đoàn – Hội, hoàn cảnh khó khăn, có nguyện vọng trao đổi hoặc học thạc sĩ tại Đại học Korea.','02 suất cho sinh viên năm 2, 3 Khoa NN&VH Hàn Quốc muốn tham gia trao đổi tại Đại học Korea.'],
+  docs:['Bảng điểm 2025–2026 có xác nhận','Bản giới thiệu có ảnh theo mẫu','Bài viết tìm hiểu về chương trình Pony Chung','Bài phát biểu cảm tưởng, nêu nguyện vọng trao đổi hoặc học thạc sĩ','Minh chứng chứng chỉ ngoại ngữ, hoạt động, hoàn cảnh (nếu có)'],
+  how:'Nộp bản cứng tại phòng 106 nhà A1.',slug:'thong-bao-chuong-trinh-hoc-bong-pony-chung-han-quoc-nam-hoc-2026-2027/'},
+ {id:'kkht',name:'Học bổng khuyến khích học tập',org:'Trường Đại học Ngoại ngữ – ĐHQGHN',type:'Khuyến khích và tài trợ của trường',country:'Việt Nam',value:'Theo quy định',slots:'Xét theo học kỳ',
+  who:'Sinh viên học tập, rèn luyện từ khá trở lên, hoàn thành ít nhất 15 tín chỉ trong kỳ.',years:[1,2,3,4],level:1,hard:false,posted:'2026-03-26',deadline:null,cycle:null,note:'Xét tự động theo từng học kỳ. Trường hợp không đủ tín chỉ cần khai báo theo biểu mẫu (HKII: đến hết 05/10/2026).',
+  cond:['Học tập, rèn luyện đạt loại khá trở lên, không bị kỷ luật từ mức khiển trách.','Hoàn thành ít nhất 15 tín chỉ trong kỳ xét (không tính học lại, cải thiện, GDTC, GDQP, kỹ năng bổ trợ).','Học kỳ cuối: xét theo kết quả tốt nghiệp và điểm rèn luyện toàn khóa.'],
+  docs:['Không cần nộp hồ sơ nếu đủ điều kiện','Nếu không đủ 15 tín chỉ theo kế hoạch: khai báo vào biểu mẫu trong văn bản'],
+  how:'Nhà trường xét theo kết quả học kỳ, công bố quyết định cấp học bổng.',slug:'thong-bao-ve-viec-xet-hoc-bong-khuyen-khich-hoc-tap-nam-hoc-2025-2026/'},
+ {id:'kt',name:'Học bổng K-T 2025–2026',org:'Quỹ học bổng K-T',type:'Doanh nghiệp, tổ chức',country:'Việt Nam',value:'5.000.000 đ/năm',slots:'03 suất',
+  who:'Sinh viên học lực khá, có hoàn cảnh khó khăn; năm nhất cần từ 22 điểm xét tuyển.',years:[1,2,3,4],level:1,hard:true,posted:'2026-03-25',deadline:'2026-04-07',time:'11h30',cycle:3,
+  cond:['Học tập loại khá trở lên, rèn luyện tốt trở lên.','Năm thứ nhất: điểm xét tuyển đại học từ 22 điểm trở lên (chưa nhân hệ số).','Có hoàn cảnh khó khăn, có tinh thần vượt khó.'],
+  docs:['Bản tự giới thiệu theo mẫu','Bảng điểm năm học trước có xác nhận; năm nhất nộp giấy triệu tập và giấy chứng nhận kết quả thi THPT','Minh chứng hoàn cảnh khó khăn','Bài viết tìm hiểu về Quỹ K-T (1–2 trang A4)','Bài phát biểu cảm tưởng (1–2 trang A4)','Chứng nhận thành tích trong 01 năm gần đây (nếu có)'],
+  how:'Nộp tại phòng 106 nhà A1, túi hồ sơ 25 x 34 cm.',slug:'thong-bao-chuong-trinh-hoc-bong-k-t-nam-hoc-2025-2026/'},
+ {id:'nitori',name:'Học bổng Nitori 2025',org:'Quỹ Nitori, Nhật Bản',type:'Doanh nghiệp, tổ chức',country:'Nhật Bản',value:'13.000.000 đ',slots:'10 suất',
+  who:'Sinh viên năm 2, 3 ngành Ngôn ngữ Trung Quốc, Nhật Bản, Anh; điểm kỳ trước trên 3.2.',years:[2,3],level:3,hard:false,posted:'2025-12-11',deadline:'2025-12-17',time:'17h00',cycle:12,
+  cond:['Sinh viên năm 2 hoặc năm 3 ngành Ngôn ngữ Trung Quốc, Ngôn ngữ Nhật Bản, Ngôn ngữ Anh.','Điểm học tập kỳ 2 năm 2024–2025 trên 3.2, tích cực hoạt động hữu nghị quốc tế và xã hội.','Không xét sinh viên dự định du học từ 1 tháng trở lên, sinh viên có lương như nhân viên chính thức, hoặc đã nhận học bổng ngoài ngân sách khác.'],
+  docs:['Đơn xin cấp học bổng theo mẫu','Báo cáo dự định sử dụng học bổng và ý nghĩa của học bổng với bản thân','Bảng điểm học kỳ có dấu đỏ (xin qua hệ thống một cửa)'],
+  how:'Nộp bản cứng tại phòng 106 nhà A1.',slug:'thong-bao-chuong-trinh-hoc-bong-nitori-nam-2025/'},
+ {id:'macau',name:'Trao đổi kỳ Xuân tại Đại học Macau',org:'University of Macau, Trung Quốc',type:'Trao đổi quốc tế',country:'Trung Quốc (Macau)',value:'Miễn học phí tại UM',slots:'Tối đa 04 suất',
+  who:'Sinh viên được đơn vị đào tạo đề cử (tối đa 02 ứng viên mỗi đơn vị), hạnh kiểm tốt.',years:[2,3,4],level:1,hard:false,posted:'2025-09-19',deadline:null,cycle:9,note:'Học tại UM từ 01/2026 đến 05/2026. Hạn nộp ghi trong thông báo gốc.',
+  cond:['Được đơn vị đào tạo đề cử, tối đa 02 ứng viên mỗi đơn vị.','Hạnh kiểm tốt, cam kết tham gia đầy đủ chương trình.','Đóng học phí tại ULIS như bình thường trong kỳ trao đổi.'],
+  docs:['Hồ sơ theo hướng dẫn trong thông báo gốc'],
+  how:'Miễn phí đăng ký và học phí tại UM; có thể ứng tuyển học bổng IES 15.000 MOP (khoảng 1.800 USD), số lượng giới hạn, xét cạnh tranh.',slug:'thong-bao-chuong-trinh-trao-doi-tai-dai-hoc-macau-trung-quoc-ky-xuan-nam-hoc-2025-2026/'},
+ {id:'ulis70',name:'Học bổng ULIS 70 năm',org:'Trường Đại học Ngoại ngữ – ĐHQGHN',type:'Khuyến khích và tài trợ của trường',country:'Việt Nam',value:'5.000.000 đ',slots:'70 suất',
+  who:'Sinh viên hệ chính quy đang học tại Trường năm học 2025–2026.',years:[1,2,3,4],level:0,hard:true,posted:'2025-10-31',deadline:null,cycle:null,note:'Học bổng trao một lần nhân dịp kỷ niệm 70 năm thành lập Trường (đã trao cho 70 sinh viên).',
+  cond:['Sinh viên hệ chính quy đang theo học năm 2025–2026.','Đã trao cho 70 sinh viên có hoàn cảnh đặc biệt, vươn lên trong học tập.'],
+  docs:['Theo thông tin chi tiết trong thông báo gốc'],how:'Chương trình đặc biệt, không lặp lại hằng năm.',slug:'thong-bao-chuong-trinh-hoc-bong-nhan-dip-70-nam-thanh-lap-truong/'},
+ {id:'taiwan',name:'Học bổng thạc sĩ tại Đài Loan',org:'Văn phòng Học bổng Giáo dục Quốc tế',type:'Du học',country:'Đài Loan',value:'Học bổng thạc sĩ',slots:'Đang kết nối',
+  who:'Hướng tới sinh viên Khoa NN&VH Trung Quốc và Khoa NN&VH Anh.',years:[3,4],level:1,hard:false,posted:'2025-10-17',deadline:null,cycle:null,note:'Buổi làm việc 15/10/2025 tại ULIS Career Hub mở hướng kết nối; chưa có đợt tuyển chính thức.',
+  cond:['Thông tin tuyển chọn sẽ được công bố trong các thông báo tiếp theo.'],docs:['Chưa công bố'],how:'Theo dõi chuyên mục Học bổng để nhận thông báo đợt tuyển.',slug:'%f0%9f%8e%93-ket-noi-co-hoi-hoc-bong-thac-si-tai-dai-loan-cho-sinh-vien-ulis-%f0%9f%8c%8f/'}
+];
+const TYPES=['Trao đổi quốc tế','Du học','Doanh nghiệp, tổ chức','Khuyến khích và tài trợ của trường'];
+const COUNTRIES=['Nhật Bản','Hàn Quốc','Việt Nam','Trung Quốc (Macau)','Đài Loan'];
+const STATUSES=['Đang mở','Sắp hết hạn','Đã đóng','Xét theo học kỳ'];
+function status(s){
+  if(!s.deadline) return s.id==='kkht'?{k:'Xét theo học kỳ',c:''}:{k:'Đã đóng',c:'closed',info:true};
+  const d=new Date(s.deadline+'T00:00:00'); const diff=(d-TODAY)/864e5;
+  if(diff<0) return {k:'Đã đóng',c:'closed'};
+  if(diff<=14) return {k:'Sắp hết hạn',c:'soon'};
+  return {k:'Đang mở',c:'open'};
+}
+function nextCycle(s){
+  if(!s.cycle) return null;
+  let y=TODAY.getFullYear(); let m=s.cycle-1;
+  const cand=new Date(y,m,1); if(cand<new Date(TODAY.getFullYear(),TODAY.getMonth(),1) || (s.deadline && new Date(s.deadline)>=new Date(y,m,1) && new Date(s.deadline).getFullYear()===y)) cand.setFullYear(y+1);
+  return cand;
+}
+const saved=new Set(JSON.parse(sessionStorage.getItem('lu-saved')||'[]'));
+const st={q:'',type:new Set(),country:new Set(),status:new Set(),savedOnly:false,year:null,level:null,hard:false};
+
+function eligible(s){
+  if(st.year && !s.years.includes(st.year)) return false;
+  if(st.level!==null && s.level>st.level) return false;
+  if(s.hard && s.level===0 && !st.hard && (st.year||st.level!==null) && s.id!=='ulis70') return false;
+  return true;
+}
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+function filtered(){
+  const q=norm(st.q.trim());
+  return SCH.filter(s=>{
+    if(q && !norm([s.name,s.org,s.country,s.type,s.who].join(' ')).includes(q)) return false;
+    if(st.type.size && !st.type.has(s.type)) return false;
+    if(st.country.size && !st.country.has(s.country)) return false;
+    if(st.status.size && !st.status.has(status(s).k)) return false;
+    if(st.savedOnly && !saved.has(s.id)) return false;
+    if(!eligible(s)) return false;
+    return true;
+  });
+}
+const icoColor={'Trao đổi quốc tế':'#2D5875','Du học':'#7E9BB3','Doanh nghiệp, tổ chức':'#9E4848','Khuyến khích và tài trợ của trường':'#18324B'};
+function card(s){
+  const stt=status(s);
+  const dl=s.deadline?`Hạn: ${s.time||''} ${fmt(new Date(s.deadline+'T00:00:00'))}`:(s.note?'Xem ghi chú':'');
+  return `<li class="sch" data-id="${s.id}" style="--c:${icoColor[s.type]}">
+    <div>
+      <div class="sch-head"><h3><button type="button" data-open="${s.id}">${esc(s.name)}</button></h3><span class="val">${esc(s.value)}</span></div>
+      <p class="org">${esc(s.org)} · ${esc(s.slots)}</p>
+      <p class="who">${esc(s.who)}</p>
+      <div class="sch-foot">
+        <span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="status ${stt.c}">${stt.k}</span>${s.deadline?`<span class="deadline">${dl}</span>`:''}</span>
+        <span style="display:flex;align-items:center;gap:14px"><span class="more">Xem chi tiết <span class="ar" aria-hidden="true">→</span></span>
+        <button class="save" type="button" data-save="${s.id}" aria-pressed="${saved.has(s.id)}" aria-label="Lưu ${esc(s.name)}">${saved.has(s.id)?'Đã lưu':'Lưu'}</button></span>
+      </div>
+    </div></li>`;
+}
+const list=$('#schList');
+let first=true;
+function render(){
+  const go=()=>{
+    const r=filtered();
+    $('#count').textContent=r.length+' chương trình';
+    list.innerHTML=r.length?r.map(card).join(''):`<li class="empty"><h3>Chưa có học bổng khớp</h3><p>Thử bỏ bớt bộ lọc hoặc đổi từ khóa. Học bổng thường mở theo chu kỳ, xem <a class="link" href="#lich">Lịch hạn nộp</a> để biết đợt tiếp theo.</p><button class="btn ghost" style="margin-top:20px" onclick="document.getElementById('resetAll').click()">Xóa tất cả bộ lọc</button></li>`;
+    list.classList.remove('fading');
+  };
+  if(first){first=false;list.innerHTML='<li class="skel"></li>'.repeat(4);setTimeout(go,reduce?0:450);return;}
+  list.classList.add('fading'); setTimeout(go,reduce?0:160);
+  finderOut();
+}
+function chipGroup(key,vals){
+  const box=$(`.chips[data-f="${key}"]`);
+  box.innerHTML=vals.map(v=>`<button class="chip" type="button" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;
+    st[key].has(v)?st[key].delete(v):st[key].add(v);b.setAttribute('aria-pressed',st[key].has(v));render();});
+}
+chipGroup('type',TYPES);chipGroup('country',COUNTRIES);chipGroup('status',STATUSES);
+$('#savedOnly').onclick=e=>{st.savedOnly=!st.savedOnly;e.currentTarget.setAttribute('aria-pressed',st.savedOnly);render();};
+const qIn=$('#q');let qt;
+qIn.addEventListener('input',()=>{$('#searchBox').classList.toggle('has',!!qIn.value);clearTimeout(qt);qt=setTimeout(()=>{st.q=qIn.value;render();},180);});
+$('#qClear').onclick=()=>{qIn.value='';st.q='';$('#searchBox').classList.remove('has');qIn.focus();render();};
+$('#filtersBtn').onclick=e=>{const f=$('#filters');f.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',f.classList.contains('open'));};
+$('#resetAll').onclick=()=>{st.q='';qIn.value='';$('#searchBox').classList.remove('has');['type','country','status'].forEach(k=>st[k].clear());st.savedOnly=false;st.year=null;st.level=null;st.hard=false;
+  $$('.hub .chip').forEach(c=>c.setAttribute('aria-pressed','false'));render();};
+// finder
+function finderOut(){
+  const o=$('#finderOut');
+  if(!st.year && st.level===null && !st.hard){o.textContent='Chọn ít nhất một mục để bắt đầu.';return;}
+  const n=SCH.filter(eligible).length;
+  o.innerHTML=`<b>${n}</b> chương trình bạn có thể xét. Danh sách bên dưới đã lọc theo lựa chọn này.`;
+}
+$('.finder').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.year){const v=+b.dataset.year;st.year=st.year===v?null:v;$$('[data-year]').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.year===st.year));}
+  if(b.dataset.level){const v=+b.dataset.level;st.level=st.level===v?null:v;$$('[data-level]').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.level===st.level));}
+  if(b.dataset.hard){st.hard=!st.hard;b.setAttribute('aria-pressed',st.hard);}
+  render();});
+list.addEventListener('click',e=>{
+  const sv=e.target.closest('[data-save]');
+  if(sv){e.stopPropagation();const id=sv.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);sessionStorage.setItem('lu-saved',JSON.stringify([...saved]));sv.setAttribute('aria-pressed',saved.has(id));sv.textContent=saved.has(id)?'Đã lưu':'Lưu';if(st.savedOnly)render();return;}
+  const li=e.target.closest('.sch'); if(li) openSch(li.dataset.id);
+});
+render();
+
+/* ---------------- dialog ---------------- */
+const dlg=$('#dlg');
+function openDlg(html){dlg.innerHTML=html;dlg.showModal();$('.x',dlg).onclick=()=>dlg.close();}
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+function openSch(id){
+  const s=SCH.find(x=>x.id===id); const stt=status(s); const nc=nextCycle(s);
+  openDlg(`<div class="dlg-head"><h2 id="dlgTitle">${esc(s.name)}</h2><p class="org">${esc(s.org)} · ${esc(s.type)} · ${esc(s.country)}</p><button class="x" aria-label="Đóng">×</button></div>
+  <div class="dlg-body">
+    <div class="facts"><div><small>Giá trị</small><b>${esc(s.value)}</b></div><div><small>Chỉ tiêu</small><b>${esc(s.slots)}</b></div><div><small>Trạng thái</small><b>${stt.k}</b></div>
+    <div><small>Đăng thông báo</small><b>${fmt(new Date(s.posted+'T00:00:00'))}</b></div><div><small>Hạn nộp</small><b>${s.deadline?(s.time||'')+' '+fmt(new Date(s.deadline+'T00:00:00')):'Xem thông báo'}</b></div><div><small>Đợt tiếp theo</small><b>${nc?'Dự kiến tháng '+(nc.getMonth()+1)+'/'+nc.getFullYear():'Chưa có'}</b></div></div>
+    ${s.note?`<p class="note" style="margin:0 0 8px">${esc(s.note)}</p>`:''}
+    <h3>Điều kiện và tiêu chí</h3><ul>${s.cond.map(c=>`<li><svg class="bullet" viewBox="0 0 100 100" aria-hidden="true"><use href="#pc"/></svg><span>${esc(c)}</span></li>`).join('')}</ul>
+    <h3>Checklist hồ sơ</h3><ul class="check">${s.docs.map((d,i)=>`<li><label><input type="checkbox" id="ck${i}"><span>${esc(d)}</span></label></li>`).join('')}</ul>
+    <h3>Cách nộp</h3><p>${esc(s.how)}</p>
+    <h3>Kinh nghiệm chuẩn bị</h3><p>Đọc kỹ tên Quỹ và lịch sử của đơn vị cấp trước khi viết bài tìm hiểu; bài phát biểu cảm tưởng nên kể một việc cụ thể bạn đã làm, không liệt kê thành tích. Xem thêm <a class="link" href="#tai-nguyen" onclick="document.getElementById('dlg').close()">Application Guide</a>.</p>
+    <div class="dlg-actions">
+      <a class="btn" href="${BASE+s.slug}" target="_blank" rel="noopener">Truy cập nguồn chính thức <span class="arr" aria-hidden="true">↗</span></a>
+      <button class="btn ghost" id="dSave" aria-pressed="${saved.has(s.id)}">${saved.has(s.id)?'Đã lưu':'Lưu học bổng'}</button>
+    </div>
+    <p class="verified">Đã đối chiếu với thông báo gốc trên student.ulis.vnu.edu.vn ngày 13/12/2026. Checklist chỉ lưu trong phiên xem này.</p>
+  </div>`);
+  $('#dSave').onclick=e=>{saved.has(s.id)?saved.delete(s.id):saved.add(s.id);sessionStorage.setItem('lu-saved',JSON.stringify([...saved]));e.target.textContent=saved.has(s.id)?'Đã lưu':'Lưu học bổng';e.target.setAttribute('aria-pressed',saved.has(s.id));const b=$(`[data-save="${s.id}"]`);if(b){b.setAttribute('aria-pressed',saved.has(s.id));b.textContent=saved.has(s.id)?'Đã lưu':'Lưu';}};
+}
+
+/* ---------------- calendar ---------------- */
+(function(){
+  const tl=$('#timeline'); const start=new Date(TODAY.getFullYear(),TODAY.getMonth()-6,1);
+  const short=s=>esc(s.name.replace(/ \d{4}.*$/,'').replace('Học bổng ',''));
+  let html='';
+  for(let i=0;i<19;i++){
+    const m=new Date(start.getFullYear(),start.getMonth()+i,1);
+    const same=d=>d&&d.getMonth()===m.getMonth()&&d.getFullYear()===m.getFullYear();
+    const isNow=same(TODAY); const items=[];
+    SCH.forEach(s=>{
+      const d=s.deadline&&new Date(s.deadline+'T00:00:00');
+      if(same(d)) items.push(`<button class="dl" data-open="${s.id}">${d.getDate()}/${d.getMonth()+1} · ${short(s)}</button>`);
+      const nc=nextCycle(s); if(same(nc)&&nc>TODAY) items.push(`<button class="dl est" data-open="${s.id}">Dự kiến · ${short(s)}</button>`);
+    });
+    html+=`<div class="month${isNow?' now':''}${items.length?'':' none'}"><b>Tháng ${m.getMonth()+1}</b><span class="yr">${m.getFullYear()}${isNow?' · hiện tại':''}</span>${items.join('')}</div>`;
+  }
+  tl.innerHTML=html;
+  tl.addEventListener('click',e=>{const b=e.target.closest('[data-open]');b&&openSch(b.dataset.open);});
+})();
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+$('#notify').addEventListener('submit',e=>{e.preventDefault();const v=$('#nEmail').value.trim(),m=$('#nMsg');
+  if(!emailOk(v)){m.className='msg err';m.textContent='Email chưa đúng định dạng, ví dụ ten@gmail.com.';$('#nEmail').focus();return;}
+  m.className='msg ok';m.textContent='Đã ghi nhận trong bản demo. Chức năng gửi email nhắc hạn sẽ hoạt động khi website chính thức ra mắt.';e.target.reset();});
+
+/* ---------------- mentors (demo) ---------------- */
+const MENT=[
+ {i:'MA',n:'Nguyễn Minh Anh',f:'Biên phiên dịch',c:'#2D5875',meta:'Ngôn ngữ Anh, QH.2015 · tốt nghiệp 2019',job:'Phiên dịch viên hội nghị tự do',desc:'Sáu năm dịch cabin cho các hội thảo quốc tế. Hỗ trợ các bạn muốn theo nghề dịch: luyện nghe ghi, xây glossary, nhận job đầu tiên.',topics:['Luyện dịch cabin','CV và portfolio dịch','Nhận job đầu tiên'],form:'1:1 và nhóm nhỏ'},
+ {i:'HY',n:'Lê Hoàng Yến',f:'Học bổng',c:'#9E4848',meta:'NN&VH Nhật Bản, QH.2017 · tốt nghiệp 2021',job:'Thạc sĩ Giáo dục tại Nhật Bản',desc:'Từng trượt hai học bổng trước khi đỗ học bổng chính phủ Nhật. Chia sẻ cách viết kế hoạch nghiên cứu và chuẩn bị phỏng vấn.',topics:['Bài luận, kế hoạch nghiên cứu','Phỏng vấn học bổng','Du học Nhật Bản'],form:'1:1'},
+ {i:'QB',n:'Phạm Quốc Bảo',f:'Giáo dục',c:'#18324B',meta:'Sư phạm Tiếng Anh, QH.2014 · tốt nghiệp 2018',job:'Giáo viên tiếng Anh THPT',desc:'Dạy học tám năm, hướng dẫn sinh viên thực tập sư phạm. Hỗ trợ soạn giáo án, quản lý lớp và định hướng nghề giáo.',topics:['Thực tập sư phạm','Chứng chỉ giảng dạy','Phỏng vấn giáo viên'],form:'Nhóm nhỏ 3–5 người'},
+ {i:'NL',n:'Trần Ngọc Linh',f:'Truyền thông',c:'#7E9BB3',meta:'NN&VH Hàn Quốc, QH.2016 · tốt nghiệp 2020',job:'Content lead tại một agency',desc:'Làm truyền thông song ngữ Việt – Hàn. Giúp các bạn dựng portfolio viết, chọn mảng content và chuẩn bị bài test.',topics:['Portfolio viết','Content song ngữ','Thực tập agency'],form:'1:1'},
+ {i:'TH',n:'Đỗ Thu Hà',f:'Doanh nghiệp',c:'#2D5875',meta:'Ngôn ngữ Trung Quốc, QH.2013 · tốt nghiệp 2017',job:'Trưởng phòng xuất nhập khẩu',desc:'Làm việc với đối tác Trung Quốc gần mười năm. Hỗ trợ kỹ năng đàm phán, email thương mại và lộ trình vào doanh nghiệp.',topics:['Email thương mại','Phỏng vấn doanh nghiệp','Ngoại ngữ trong kinh doanh'],form:'Nhóm nhỏ 3–5 người'},
+ {i:'ĐM',n:'Vũ Đức Minh',f:'Học bổng',c:'#18324B',meta:'Ngôn ngữ Đức, QH.2018 · tốt nghiệp 2022',job:'Học viên thạc sĩ tại Đức',desc:'Đi trao đổi một kỳ rồi quay lại học thạc sĩ. Chia sẻ cách chọn chương trình, xin thư giới thiệu và quản lý mốc thời gian.',topics:['Chọn chương trình','Thư giới thiệu','Lịch nộp hồ sơ'],form:'1:1 và nhóm nhỏ'}
+];
+const FIELDS=['Tất cả','Học bổng','Biên phiên dịch','Giáo dục','Truyền thông','Doanh nghiệp'];
+let mField='Tất cả',mSel=MENT[0];
+$('#mTabs').innerHTML=FIELDS.map((f,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-f="${f}">${f}</button>`).join('');
+function showMentor(m){
+  mSel=m; const mono=$('#mMono');
+  const swap=()=>{$('#mInit').textContent=m.i;mono.style.background=m.c;$('#mName').textContent=m.n;$('#mMeta').textContent=m.meta;$('#mDesc').textContent=m.desc;
+    $('#mFacts').innerHTML=[['Công việc hiện tại',m.job],['Hình thức',m.form],['Lĩnh vực',m.f]].map(([a,b])=>`<li><svg class="bullet" viewBox="0 0 100 100" aria-hidden="true"><use href="#pc"/></svg><span><b>${a}:</b> ${esc(b)}</span></li>`).join('');
+    $('#mTopics').innerHTML='<b>Có thể hỗ trợ:</b> '+m.topics.join(' · ');mono.style.opacity=1;};
+  if(reduce){swap();}else{mono.style.opacity=.3;setTimeout(swap,180);}
+  $$('#roster .r-item').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===m.n));
+}
+function renderRoster(){
+  const r=MENT.filter(m=>mField==='Tất cả'||m.f===mField);
+  $('#roster').innerHTML=r.map(m=>`<button class="r-item" data-n="${m.n}" aria-pressed="${m===mSel}"><span class="av" style="background:${m.c}">${m.i}</span><span><b>${m.n}</b><small>${m.f}</small></span></button>`).join('');
+  if(!r.includes(mSel)) showMentor(r[0]);
+}
+$('#mTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;mField=b.dataset.f;$$('#mTabs .tab').forEach(t=>t.setAttribute('aria-selected',t===b));renderRoster();});
+$('#roster').addEventListener('click',e=>{const b=e.target.closest('.r-item');b&&showMentor(MENT.find(m=>m.n===b.dataset.n));});
+renderRoster();showMentor(MENT[0]);
+$('#mProfile').onclick=()=>{const m=mSel;openDlg(`<div class="dlg-head"><h2 id="dlgTitle">${esc(m.n)}</h2><p class="org">${esc(m.meta)} · Hồ sơ minh họa (Demo)</p><button class="x" aria-label="Đóng">×</button></div>
+  <div class="dlg-body"><div class="facts"><div><small>Lĩnh vực</small><b>${m.f}</b></div><div><small>Công việc</small><b>${esc(m.job)}</b></div><div><small>Hình thức</small><b>${m.form}</b></div></div>
+  <p>${esc(m.desc)}</p><h3>Chủ đề có thể hỗ trợ</h3><ul>${m.topics.map(t=>`<li><svg class="bullet" viewBox="0 0 100 100" aria-hidden="true"><use href="#pc"/></svg><span>${t}</span></li>`).join('')}</ul>
+  <p class="verified">Thông tin liên hệ cá nhân của mentor không hiển thị công khai. Nhóm sẽ chuyển yêu cầu khi bạn gửi form kết nối.</p>
+  <div class="dlg-actions"><button class="btn" id="goConnect">Kết nối ngay</button></div></div>`);$('#goConnect').onclick=()=>{dlg.close();connectForm();};};
+function connectForm(){const m=mSel;
+  openDlg(`<div class="dlg-head"><h2 id="dlgTitle">Kết nối với ${esc(m.n)}</h2><p class="org">Bản demo: yêu cầu được kiểm tra nhưng chưa gửi đến mentor.</p><button class="x" aria-label="Đóng">×</button></div>
+  <div class="dlg-body"><form class="mform" id="mform" novalidate>
+    <div class="field"><label class="vis" for="mGoal">Mục tiêu cần hỗ trợ *</label><textarea id="mGoal" required placeholder="Ví dụ: em muốn chuẩn bị hồ sơ học bổng Mitsubishi"></textarea><span class="hint"></span></div>
+    <div class="field"><span class="vis" style="font-size:14px;font-weight:600">Hình thức mong muốn *</span><div class="radio-row"><label><input type="radio" name="mf" value="1:1">Cố vấn 1:1</label><label><input type="radio" name="mf" value="nhóm">Nhóm nhỏ 3–5 người</label><label><input type="radio" name="mf" value="workshop">Workshop, tọa đàm</label></div><span class="hint"></span></div>
+    <div class="field"><label class="vis" for="mTime">Thời gian phù hợp *</label><select id="mTime" required><option value="">Chọn khung giờ</option><option>Tối ngày thường (19h–21h)</option><option>Sáng cuối tuần</option><option>Chiều cuối tuần</option></select><span class="hint"></span></div>
+    <div class="field"><label class="vis" for="mEmail">Email của bạn *</label><input id="mEmail" type="email" required placeholder="ten@gmail.com"><span class="hint"></span></div>
+    <div class="field"><label class="vis" for="mNote">Lời nhắn</label><textarea id="mNote" placeholder="Giới thiệu ngắn về bạn (không bắt buộc)"></textarea></div>
+    <div class="dlg-actions" style="margin-top:8px"><button class="btn" type="submit">Gửi yêu cầu</button><span class="form-msg" id="mOut" aria-live="polite"></span></div>
+  </form></div>`);
+  $('#mform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let ok=true;
+    const chk=(el,cond,msg)=>{const fd=el.closest('.field');fd.classList.toggle('bad',!cond);$('.hint',fd).textContent=cond?'':msg;if(!cond&&ok){ok=false;el.focus();}};
+    chk($('#mGoal'),$('#mGoal').value.trim().length>=10,'Viết ít nhất 10 ký tự để mentor hiểu bạn cần gì.');
+    const r=f.querySelector('input[name=mf]:checked');chk(f.querySelector('input[name=mf]'),!!r,'Chọn một hình thức.');
+    chk($('#mTime'),!!$('#mTime').value,'Chọn khung giờ phù hợp.');
+    chk($('#mEmail'),emailOk($('#mEmail').value.trim()),'Email chưa đúng định dạng.');
+    if(!ok)return;const b=f.querySelector('[type=submit]');b.disabled=true;b.textContent='Đang kiểm tra…';
+    setTimeout(()=>{$('#mOut').className='form-msg ok';$('#mOut').style.color='#1F5130';$('#mOut').textContent='Yêu cầu hợp lệ. Đây là bản demo nên chưa gửi đến mentor.';b.textContent='Đã kiểm tra';},reduce?0:700);});
+}
+$('#mConnect').onclick=connectForm;
+
+/* reach-out templates */
+const TPL={
+ 'Mở lời':{vi:'Chào anh/chị [tên],\n\nEm là [tên], sinh viên năm [x] ngành [ngành] tại ULIS. Em biết đến anh/chị qua ULIS LinkUp và rất ấn tượng với [điều cụ thể].\n\nEm có thể xin anh/chị khoảng 15 phút để hỏi về [chủ đề] được không ạ? Em xin cảm ơn anh/chị.',
+          en:'Dear [name],\n\nMy name is [name], a [year]-year [major] student at ULIS. I found your profile on ULIS LinkUp and was impressed by [something specific].\n\nWould you have about 15 minutes to share your experience with [topic]? Thank you for considering my request.'},
+ 'Giới thiệu bản thân':{vi:'Em xin giới thiệu thêm: em đang [mục tiêu, ví dụ chuẩn bị học bổng Posco]. Hiện em đã [việc đã làm] nhưng còn băn khoăn ở [điểm khó].\n\nEm gửi kèm CV ngắn để anh/chị tiện tham khảo ạ.',
+          en:'A little about me: I am currently [goal, e.g. preparing for the Posco scholarship]. So far I have [what you have done], but I am unsure about [specific difficulty].\n\nI have attached a short CV for your reference.'},
+ 'Xin tư vấn':{vi:'Em có hai câu hỏi cụ thể ạ:\n1. [câu hỏi 1]\n2. [câu hỏi 2]\n\nAnh/chị có thể trả lời qua tin nhắn hoặc hẹn một buổi gọi ngắn vào [thời gian], tùy anh/chị thuận tiện ạ.',
+          en:'I have two specific questions:\n1. [question 1]\n2. [question 2]\n\nI would be happy to read your reply by message or join a short call at [time], whichever suits you best.'},
+ 'Cảm ơn sau buổi gặp':{vi:'Em cảm ơn anh/chị đã dành thời gian hôm [ngày]. Lời khuyên về [điều cụ thể] giúp em rất nhiều, em sẽ [việc sẽ làm tiếp].\n\nEm sẽ cập nhật kết quả với anh/chị ạ.',
+          en:'Thank you for your time on [date]. Your advice on [specific point] was very helpful, and I will [next step].\n\nI will keep you updated on how it goes.'}
+};
+let tplK='Mở lời',tplL='vi';
+$('#tplTabs').innerHTML=Object.keys(TPL).map((k,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-k="${k}">${k}</button>`).join('');
+const showTpl=()=>{$('#tplText').textContent=TPL[tplK][tplL];};
+$('#tplTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tplK=b.dataset.k;$$('#tplTabs .tab').forEach(t=>t.setAttribute('aria-selected',t===b));showTpl();});
+$$('[data-lang]').forEach(b=>b.onclick=()=>{tplL=b.dataset.lang;$$('[data-lang]').forEach(c=>c.setAttribute('aria-pressed',c===b));showTpl();});
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(TPL[tplK][tplL]);$('#copyMsg').textContent='Đã sao chép vào bộ nhớ tạm.';}catch{$('#copyMsg').textContent='Trình duyệt chặn sao chép, hãy bôi đen và sao chép thủ công.';}};
+showTpl();
+
+/* ---------------- buddy & career (demo) ---------------- */
+const BC={
+ buddy:{cta:'Đăng tin tìm Buddy',items:[
+  {t:'Nhóm luyện IELTS Writing 7.0',d:'Ba bạn năm 2 tìm thêm hai người, chữa bài cho nhau mỗi thứ Tư.',m:'Ngôn ngữ Anh · Tối thứ Tư'},
+  {t:'Săn học bổng Nhật Bản 2027',d:'Cùng chuẩn bị Yamada, Mitsubishi đợt cuối năm: đọc thông báo, góp ý bài luận.',m:'NN&VH Nhật Bản · Online',w:1},
+  {t:'Bạn học HSK 5',d:'Tìm một bạn cùng ôn HSK 5 trước tháng 3, học ở thư viện sau giờ chiều.',m:'Ngôn ngữ Trung · Thư viện'},
+  {t:'Đọc sách tiếng Pháp',d:'Mỗi tháng một cuốn ngắn, gặp nhau trao đổi bằng tiếng Pháp.',m:'NN&VH Pháp · Cuối tuần'},
+  {t:'Luyện nói tiếng Hàn',d:'Nhóm nhỏ luyện TOPIK nói, mỗi buổi 45 phút theo chủ đề.',m:'NN&VH Hàn Quốc · Online'}]},
+ intl:{cta:'Đăng ký tham gia cộng đồng',items:[
+  {t:'Language exchange Việt – Nhật',d:'Ghép cặp với sinh viên Nhật đang học tiếng Việt, 30 phút mỗi thứ tiếng.',m:'Hằng tuần · Trực tiếp',w:1},
+  {t:'Buddy cho sinh viên trao đổi',d:'Đón và hướng dẫn sinh viên quốc tế tuần đầu: thủ tục, ăn ở, đi lại.',m:'Đầu mỗi học kỳ'},
+  {t:'Câu lạc bộ hội thoại tiếng Anh',d:'Thảo luận theo chủ đề cùng sinh viên quốc tế tại ULIS.',m:'Tối thứ Sáu'},
+  {t:'Văn hóa Hàn trong một buổi chiều',d:'Giao lưu ẩm thực và trò chơi dân gian với sinh viên Hàn Quốc.',m:'Theo đợt'},
+  {t:'Viết thư cho bạn ở Đức',d:'Trao đổi thư bằng tiếng Đức và tiếng Việt với sinh viên đối tác.',m:'Hai tuần một lần'}]},
+ career:{cta:'Xem cơ hội nghề nghiệp',items:[
+  {t:'Thực tập biên dịch',d:'Công ty dịch thuật cần thực tập sinh Anh – Việt, 3 tháng, có hướng dẫn.',m:'Biên phiên dịch · Bán thời gian'},
+  {t:'Trợ giảng tiếng Anh thiếu nhi',d:'Trung tâm ngoại ngữ tuyển trợ giảng ca tối và cuối tuần.',m:'Giáo dục · Bán thời gian',w:1},
+  {t:'Content tiếng Nhật',d:'Agency cần cộng tác viên viết nội dung song ngữ Việt – Nhật.',m:'Truyền thông · Cộng tác'},
+  {t:'Trợ lý xuất nhập khẩu',d:'Doanh nghiệp thương mại tuyển trợ lý biết tiếng Trung, sinh viên năm cuối.',m:'Doanh nghiệp · Toàn thời gian'},
+  {t:'Thực tập điều phối sự kiện',d:'Hỗ trợ tổ chức hội thảo quốc tế, cần tiếng Anh giao tiếp tốt.',m:'Sự kiện · Thực tập'}]}
+};
+const tileCls=['f1','f2','f3'];
+function renderBC(k){
+  const g=$('#bcGrid');const data=BC[k];
+  const draw=()=>{const items=[...data.items];const wi=items.findIndex(x=>x.w);if(wi>0){const [w]=items.splice(wi,1);items.splice(1,0,w);}
+    g.innerHTML=items.map((it,i)=>`<article class="spec${it.w?' wide':''}"><button class="tilebox ${tileCls[i%3]}" aria-label="Xem: ${esc(it.t)}" data-t="${esc(it.t)}"><span class="tag">Demo</span>${pieceSvg('currentColor').replace('fill="currentColor"','')}</button><h3>${esc(it.t)}</h3><p>${esc(it.d)}</p><span class="meta">${esc(it.m)}</span></article>`).join('');
+    g.classList.remove('fading');};
+  $('#bcCta').textContent=data.cta;
+  if(reduce){draw();return;} g.classList.add('fading');setTimeout(draw,170);
+}
+$('#bcTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$('#bcTabs .tab').forEach(t=>t.setAttribute('aria-selected',t===b));renderBC(b.dataset.k);});
+$('#bcGrid').addEventListener('click',e=>{const b=e.target.closest('.tilebox');if(!b)return;const a=b.closest('.spec');
+  openDlg(`<div class="dlg-head"><h2 id="dlgTitle">${esc(b.dataset.t)}</h2><p class="org">${esc($('.meta',a).textContent)} · Nội dung minh họa (Demo)</p><button class="x" aria-label="Đóng">×</button></div><div class="dlg-body"><p>${esc($('p',a).textContent)}</p><p class="verified">Bài đăng minh họa. Khi website chạy chính thức, nút bên dưới sẽ gửi yêu cầu kết nối đến người đăng.</p><div class="dlg-actions"><a class="btn" href="#lien-he" onclick="document.getElementById('dlg').close()">Liên hệ nhóm để đăng tin</a></div></div>`);});
+renderBC('buddy');
+
+/* ---------------- resources ---------------- */
+const IMGS=['assets/campus-road.jpg','assets/nha-noi-bo-a1.jpg','assets/ulis-khoaphap2.jpg','assets/students-in-hanoi-having-a-study-break.jpg','assets/red-jigsaw-puzzle-pieces.jpg','assets/red-jigsaw-puzzle-piece-on-green-pieces.jpg'];
+const RES=[
+ {c:'Scholarship Tips',items:[
+  {t:'Đọc một thông báo học bổng trong 5 phút',d:'Bốn dòng cần tìm trước tiên: đối tượng, giá trị, chỉ tiêu, hạn nộp và hình thức nộp.',a:'Nhóm 125',dt:'02/12/2026',tips:['Đọc mục "Đối tượng" trước để biết mình có đủ điều kiện không.','Ghi hạn nộp vào lịch kèm giờ, nhiều đợt hết hạn lúc 11h30 hoặc 15h00.','Xem nộp bản cứng hay bản mềm: bản cứng cần thời gian xin dấu.']},
+  {t:'Chọn học bổng vừa sức',d:'So chỉ tiêu và yêu cầu để không dồn sức vào một suất duy nhất.',a:'Nhóm 125',dt:'25/11/2026',tips:['Học bổng 06 suất dễ hơn học bổng 01 suất có cùng điều kiện.','Ưu tiên chương trình đúng ngành, đúng ngôn ngữ bạn học.','Mỗi kỳ nộp 2–3 hồ sơ thay vì một.']}]},
+ {c:'Application Guide',items:[
+  {t:'Bài viết tìm hiểu về Quỹ',d:'Yamada, Pony Chung, K-T đều yêu cầu bài này. Cách viết để không giống bản sao Wikipedia.',a:'Nhóm 125',dt:'20/11/2026',tips:['Mở đầu bằng lý do Quỹ được thành lập, không phải năm thành lập.','Nối giá trị của Quỹ với một việc bạn đã làm.','1–2 trang A4 là đủ, khuyến khích dịch sang ngôn ngữ của Quỹ.']},
+  {t:'Bài phát biểu cảm tưởng',d:'Một câu chuyện cụ thể thắng một danh sách thành tích.',a:'Nhóm 125',dt:'18/11/2026',tips:['Kể một khó khăn và cách bạn vượt qua.','Nói rõ học bổng sẽ được dùng vào việc gì.','Kết bằng điều bạn muốn đóng góp lại.']},
+  {t:'CV một trang cho học bổng',d:'Cấu trúc: học tập, nghiên cứu, hoạt động, kỹ năng. Mỗi dòng có con số.',a:'Nhóm 125',dt:'10/11/2026',tips:['Đặt GPA và điểm rèn luyện lên đầu.','Hoạt động Đoàn – Hội ghi vai trò, không chỉ tên.','Dùng một phông chữ, một cỡ chữ cho nội dung.']},
+  {t:'Xin thư giới thiệu',d:'Hỏi thầy cô sớm hai tuần và gửi kèm bản tóm tắt về bạn.',a:'Nhóm 125',dt:'05/11/2026',tips:['Chọn người hiểu bạn, không chỉ người có chức danh.','Gửi CV và mục tiêu học bổng kèm lời nhờ.','Nhắc nhẹ trước hạn 3 ngày và cảm ơn sau khi nộp.']}]},
+ {c:'Study Hacks',items:[
+  {t:'Giữ điểm khá suốt năm',d:'Phần lớn học bổng xét kết quả cả năm học, không chỉ một kỳ.',a:'Nhóm 125',dt:'28/10/2026',tips:['Đăng ký đủ 15 tín chỉ mỗi kỳ để đủ điều kiện khuyến khích học tập.','Không bỏ bài kiểm tra giữa kỳ: điểm lần một mới được tính.','Theo dõi điểm rèn luyện như theo dõi GPA.']},
+  {t:'Lịch tuần cho sinh viên ngôn ngữ',d:'Chia giờ cho kỹ năng nghe nói hằng ngày và đọc viết theo khối.',a:'Nhóm 125',dt:'15/10/2026',tips:['30 phút nghe mỗi sáng trên đường đến trường.','Gom bài viết vào hai buổi cố định.','Một buổi mỗi tuần để ôn lại từ vựng.']}]},
+ {c:'Career Orientation',items:[
+  {t:'Từ ngành ngôn ngữ đến nghề nghiệp',d:'Năm hướng phổ biến của cựu sinh viên ULIS và kỹ năng mỗi hướng cần.',a:'Nhóm 125',dt:'08/10/2026',tips:['Biên phiên dịch: tốc độ và vốn chuyên ngành.','Giáo dục: chứng chỉ giảng dạy và kinh nghiệm đứng lớp.','Truyền thông, doanh nghiệp: portfolio và ngoại ngữ thứ hai.']},
+  {t:'Phỏng vấn bằng ngoại ngữ',d:'Chuẩn bị ba câu chuyện dùng được cho mọi câu hỏi hành vi.',a:'Nhóm 125',dt:'01/10/2026',tips:['Một lần làm việc nhóm, một lần thất bại, một lần chủ động.','Kể theo trình tự tình huống, việc làm, kết quả.','Luyện to thành tiếng, ghi âm và nghe lại.']}]},
+ {c:'Student Stories',items:[
+  {t:'Lần thứ ba mới đỗ',d:'Câu chuyện minh họa về một bạn trượt hai học bổng trước khi đỗ, và điều đã thay đổi.',a:'Demo',dt:'20/09/2026',tips:['Hồ sơ đầu tiên chỉ liệt kê, hồ sơ thứ ba kể chuyện.','Nhờ một anh chị khóa trên đọc giúp bài luận.','Nộp sớm một ngày để kịp sửa lỗi.']},
+  {t:'Một kỳ trao đổi ở Macau',d:'Câu chuyện minh họa: học phí được miễn, nhưng cần chuẩn bị gì cho chi phí sinh hoạt.',a:'Demo',dt:'12/09/2026',tips:['Lập ngân sách sinh hoạt trước khi đi.','Học bổng IES được nhận sau khi đã nhập học khoảng hai tháng.','Kết bạn với buddy địa phương ngay tuần đầu.']}]}
+];
+$('#catLinks').innerHTML=RES.map((r,i)=>`<a href="#cat${i}">${r.c}</a>`).join('');
+let ii=0;
+$('#resList').innerHTML=RES.map((r,i)=>`<div class="cat" id="cat${i}"><div class="cat-h" data-r><h3>${r.c}</h3><span>${r.items.length} bài</span></div><ul class="items">${r.items.map((it,j)=>`<li class="item" data-r style="--d:${j%2*80}ms"><div class="thumb piece-clip"><img src="${IMGS[(ii++)%IMGS.length]}" alt="" loading="lazy" width="72" height="72"></div><div><div class="item-h"><h4>${esc(it.t)}</h4><span class="by">${it.a} · ${it.dt}</span></div><p>${esc(it.d)}</p><button class="more-btn" aria-expanded="false" aria-controls="tip${i}-${j}">Đọc thêm <i aria-hidden="true">→</i></button><ul id="tip${i}-${j}" hidden>${it.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></li>`).join('')}</ul></div>`).join('');
+
+$('#resList').addEventListener('click',e=>{const b=e.target.closest('.more-btn');if(!b)return;const u=document.getElementById(b.getAttribute('aria-controls'));const o=u.hidden;u.hidden=!o;b.setAttribute('aria-expanded',o);});
+/* ---------------- events ---------------- */
+const EV={
+ up:[
+  {when:'Thứ Sáu, 8 tháng 1 năm 2027',t:'Tọa đàm: Đọc hiểu thông báo học bổng',w:'Hội trường nhà A1 · Trực tiếp',sp:'Diễn giả: cựu sinh viên nhận học bổng doanh nghiệp (Demo)',c:'Cách đọc điều kiện, chuẩn bị hồ sơ bản cứng và bản mềm, những lỗi khiến hồ sơ bị loại.',s:'Còn chỗ'},
+  {when:'Thứ Bảy, 20 tháng 2 năm 2027',t:'Mentor Day: 1:1 trong 20 phút',w:'ULIS Career Hub · Trực tiếp',sp:'6 mentor theo lĩnh vực (Demo)',c:'Đăng ký trước một khung giờ, mang theo CV hoặc bản nháp bài luận để được góp ý trực tiếp.',s:'Mở đăng ký'},
+  {when:'Thứ Bảy, 6 tháng 3 năm 2027',t:'Workshop: Viết bài luận học bổng Nhật – Hàn',w:'Online qua Google Meet',sp:'Nhóm 125 và khách mời (Demo)',c:'Thực hành viết bài tìm hiểu về Quỹ và bài phát biểu cảm tưởng, chữa bài theo nhóm nhỏ.',s:'Sắp mở'}],
+ past:[
+  {when:'15 tháng 10 năm 2025',t:'Kết nối cơ hội học bổng thạc sĩ tại Đài Loan',w:'ULIS Career Hub',sp:'Phòng Đào tạo và Người học cùng Văn phòng Học bổng Giáo dục Quốc tế',c:'Buổi làm việc mở rộng cơ hội học thạc sĩ tại Đài Loan cho sinh viên Khoa NN&VH Trung Quốc và Khoa NN&VH Anh.',url:BASE+'%f0%9f%8e%93-ket-noi-co-hoi-hoc-bong-thac-si-tai-dai-loan-cho-sinh-vien-ulis-%f0%9f%8c%8f/'},
+  {when:'Năm 2025',t:'Trao học bổng KF – Samsung cho 35 sinh viên ULIS',w:'Trường Đại học Ngoại ngữ – ĐHQGHN',sp:'Tin từ Phòng Đào tạo và Người học',c:'35 sinh viên ULIS nhận học bổng KF – Samsung năm 2025.',url:BASE+'trao-hoc-bong-kf-samsung-nam-2025-cho-35-sinh-vien-ulis/'},
+  {when:'Tháng 11 năm 2025',t:'Học bổng ULIS 70 năm: Chắp cánh ước mơ xanh',w:'Trường Đại học Ngoại ngữ – ĐHQGHN',sp:'Nhân dịp kỷ niệm 70 năm thành lập Trường',c:'70 sinh viên có hoàn cảnh đặc biệt, vươn lên trong học tập nhận học bổng 5.000.000 đồng.',url:BASE+'70-sinh-vien-co-hoan-canh-dac-biet-vuon-len-trong-hoc-tap-duoc-nhan-hoc-bong-ulis-70-nam-chap-canh-uoc-mo-xanh-nhan-dip-ky-niem-70-nam-thanh-lap-truong/'}]
+};
+function renderEv(k){const L=$('#evList');const draw=()=>{L.innerHTML=EV[k].map(e=>`<li class="evc"><div><h3>${esc(e.t)}</h3><p class="where">${esc(e.when)} · ${esc(e.w)}</p><p>${esc(e.c)}</p><p class="small" style="margin-top:6px">${esc(e.sp)}</p><div class="act">${k==='up'?`<button class="btn" data-reg="${esc(e.t)}">Đăng ký tham gia</button><span class="status">${e.s} · Demo</span>`:`<a class="link" href="${e.url}" target="_blank" rel="noopener">Đọc tổng kết trên trang ULIS ↗</a>`}</div></div></li>`).join('');L.classList.remove('fading');};
+  if(reduce){draw();return;}L.classList.add('fading');setTimeout(draw,170);}
+$('#evTabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;$$('#evTabs .tab').forEach(t=>t.setAttribute('aria-selected',t===b));renderEv(b.dataset.k);});
+$('#evList').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(!b)return;
+  openDlg(`<div class="dlg-head"><h2 id="dlgTitle">Đăng ký: ${esc(b.dataset.reg)}</h2><p class="org">Sự kiện minh họa (Demo). Thông tin chỉ được kiểm tra, chưa gửi đi.</p><button class="x" aria-label="Đóng">×</button></div>
+  <div class="dlg-body"><form class="mform" id="eform" novalidate><div class="field"><label class="vis" for="eName">Họ tên *</label><input id="eName" required><span class="hint"></span></div><div class="field"><label class="vis" for="eMail">Email *</label><input id="eMail" type="email" required><span class="hint"></span></div><div class="dlg-actions"><button class="btn" type="submit">Xác nhận đăng ký</button><span class="form-msg" id="eOut" aria-live="polite"></span></div></form></div>`);
+  $('#eform').onsubmit=ev=>{ev.preventDefault();let ok=true;[[$('#eName'),v=>v.trim().length>1,'Nhập họ tên.'],[$('#eMail'),v=>emailOk(v.trim()),'Email chưa đúng định dạng.']].forEach(([el,t,m])=>{const fd=el.closest('.field');const g=t(el.value);fd.classList.toggle('bad',!g);$('.hint',fd).textContent=g?'':m;if(!g&&ok){ok=false;el.focus();}});
+    if(ok){$('#eOut').style.color='#1F5130';$('#eOut').textContent='Thông tin hợp lệ. Bản demo chưa ghi nhận đăng ký thật.';}};});
+renderEv('up');
+// gallery frame
+(function(){const imgs=$$('#frame img');let i=0,t;const cap=$('#frameCap');
+  const go=n=>{imgs[i].classList.remove('on');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('on');cap.textContent=imgs[i].dataset.cap;};
+  const loop=()=>{clearInterval(t);if(!reduce)t=setInterval(()=>{if(!document.hidden)go(i+1)},3000);};
+  $('#frame').addEventListener('click',()=>{go(i+1);loop();});$('#frame').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i+1);loop();}});loop();})();
+
+/* ---------------- team ---------------- */
+const TEAM=['Trần Hà Trang','Trần Kiều Trang','Trần Mai Trang','Trần Mai Trang','Trần Quỳnh Trang','Trần Thu Trang','Trần Vũ Thu Trang'];
+const tc=['#2D5875','#18324B','#7E9BB3','#2D5875','#9E4848','#18324B','#7E9BB3'];
+$('#members').innerHTML=TEAM.map((n,i)=>{const lead=n==='Trần Thu Trang';const p=n.split(' ');const ini=(p[p.length-2][0]+p[p.length-1][0]).toUpperCase();
+  return `<li class="mem${lead?' lead-m':''}" data-r style="--d:${i*60}ms"><span class="av" style="background:${lead?'#9E4848':tc[i]}">${ini}</span><div><b>${n}</b><span>${lead?'Trưởng nhóm, đại diện liên lạc dự án':'Thành viên Nhóm 125'}</span></div></li>`;}).join('');
+
+/* ---------------- faq ---------------- */
+const FAQ=[
+ ['Đối tượng','ULIS LinkUp dành cho ai?','Cho sinh viên ULIS đang tìm học bổng, người hướng dẫn hoặc bạn đồng hành; cho cựu sinh viên muốn chia sẻ kinh nghiệm; và cho đối tác muốn giới thiệu cơ hội phù hợp với sinh viên ngoại ngữ.'],
+ ['Chi phí','Sử dụng nền tảng có mất phí không?','Không. ULIS LinkUp là dự án học thuật của Nhóm 125, mọi tính năng đều miễn phí cho sinh viên và mentor.'],
+ ['Năm nhất','Sinh viên năm nhất có thể tìm mentor không?','Có. Năm nhất là lúc nên bắt đầu: nhiều học bổng xét kết quả cả năm học, và một người đi trước giúp bạn chuẩn bị từ sớm. Dùng bộ lọc "Năm 1" trong Kho học bổng để xem chương trình bạn có thể xét ngay.'],
+ ['Mentor','Làm thế nào để trở thành mentor?','Gửi form ở mục Liên hệ, chọn chủ đề "Đăng ký làm mentor", ghi khóa, ngành và lĩnh vực bạn có thể hỗ trợ. Hồ sơ chỉ được đăng khi bạn đồng ý, và thông tin liên hệ cá nhân không hiển thị công khai.'],
+ ['Cập nhật','Làm sao đề xuất hoặc cập nhật thông tin học bổng?','Gửi đường dẫn thông báo chính thức qua form Liên hệ với chủ đề "Đề xuất, cập nhật học bổng". Nhóm đối chiếu với nguồn gốc trước khi đưa lên kho và ghi rõ ngày cập nhật.']
+];
+const fc=[['#18324B','#FAFAF8'],['#2D5875','#FAFAF8'],['#E9E2D4','#18324B']];
+$('#cards').innerHTML=FAQ.map(([tab,q,a],i)=>`<div class="card${i===0?' open':''}" style="--i:${i};--c:${fc[i%3][0]};--fg:${fc[i%3][1]};z-index:${i};--d:${i*60}ms" data-r><span class="tabcut" aria-hidden="true">${tab}</span><div class="body"><button aria-expanded="${i===0}" aria-controls="fa${i}" id="fq${i}">${q}<span class="pm" aria-hidden="true"></span></button><div class="ans" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${a}</p></div></div></div></div>`).join('');
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.card');const was=c.classList.contains('open');
+  $$('#cards .card').forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false');});
+  if(!was){c.classList.add('open');b.setAttribute('aria-expanded','true');}});
+
+/* ---------------- contact ---------------- */
+$('#contact').addEventListener('submit',e=>{e.preventDefault();let ok=true;const out=$('#cOut');
+  const chk=(el,cond,msg)=>{const fd=el.closest('.field');fd.classList.toggle('bad',!cond);$('.hint',fd).textContent=cond?'':msg;if(!cond&&ok){ok=false;el.focus();}};
+  chk($('#cEmail'),emailOk($('#cEmail').value.trim()),'Email chưa đúng định dạng, ví dụ ten@gmail.com.');
+  chk($('#cTopic'),!!$('#cTopic').value,'Chọn một chủ đề.');
+  chk($('#cMsg'),$('#cMsg').value.trim().length>=10,'Nội dung cần ít nhất 10 ký tự.');
+  if(!ok){out.className='form-msg err';out.style.color='#F6C2C2';out.textContent='Kiểm tra lại các ô được đánh dấu.';return;}
+  const subj=encodeURIComponent('[ULIS LinkUp] '+$('#cTopic').value);
+  const body=encodeURIComponent(($('#cName').value.trim()?'Họ tên: '+$('#cName').value.trim()+'\n':'')+'Email: '+$('#cEmail').value.trim()+'\n\n'+$('#cMsg').value.trim());
+  out.className='form-msg ok';out.style.color='';out.textContent='Đã kiểm tra xong. Ứng dụng email của bạn sẽ mở với nội dung soạn sẵn, bấm Gửi để hoàn tất.';
+  location.href=`mailto:thutrangtran2207@gmail.com?subject=${subj}&body=${body}`;});
+
+/* ---------------- header, nav, scroll ---------------- */
+const hdr=$('#hdr'),totop=$('#totop');
+const onScroll=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);totop.classList.toggle('show',y>900);};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+totop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+$('#menuBtn').onclick=()=>{const o=document.body.classList.toggle('menu-open');$('#menuBtn').setAttribute('aria-expanded',o);$('#menuBtn').setAttribute('aria-label',o?'Đóng menu':'Mở menu');};
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>{document.body.classList.remove('menu-open');$('#menuBtn').setAttribute('aria-expanded','false');}));
+const secMap=[['top','#top'],['about','#about'],['khao-sat','#about'],['hoc-bong','#hoc-bong'],['mentor','#mentor'],['buddy','#buddy'],['tai-nguyen','#tai-nguyen'],['su-kien','#su-kien'],['doi-ngu','#lien-he'],['faq','#lien-he'],['lien-he','#lien-he']];
+const navIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='top'?'top':e.target.id;const m=secMap.find(x=>x[0]===id);if(!m)return;$$('#nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===m[1]));}});},{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(s=>navIO.observe(s));
+navIO.observe($('.hero'));$('.hero').id||($('.hero').dataset.top=1);
+
+/* reveal */
+const rIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rIO.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+const watch=()=>$$('[data-r]:not(.in)').forEach(el=>rIO.observe(el));watch();
+new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
+
+/* counters + bars */
+const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cIO.unobserve(e.target);const el=e.target,to=+el.dataset.count;if(reduce)return;
+  const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1200);const v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(1).replace('.',',')+'%';if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);}),{threshold:.5});
+$$('[data-count]').forEach(el=>cIO.observe(el));
+$('#svBtn').onclick=e=>{const c=$('#svMore');const o=c.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'Thu gọn kết quả':'Xem kết quả khảo sát';if(o)setTimeout(()=>$('#bars').classList.add('go'),60);};
+
+/* hero: the missing piece settles, photos crossfade */
+const miss=$('#missing');
+setTimeout(()=>miss.classList.remove('out'),reduce?0:700);
+miss.addEventListener('click',()=>{if(reduce)return;miss.classList.add('out');setTimeout(()=>miss.classList.remove('out'),650);});
+miss.addEventListener('keydown',e=>{if(e.key==='Enter'){miss.click();}});
+$$('#puzzle .pc').forEach(p=>{if(p===miss)return;const map={'Sinh viên':'#about','Mentor':'#mentor','Nghề nghiệp':'#buddy'};const k=$('text',p).textContent;p.setAttribute('role','link');p.setAttribute('aria-label',k);
+  const go=()=>document.querySelector(map[k]).scrollIntoView({behavior:reduce?'auto':'smooth'});p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter')go();});});
+miss.setAttribute('role','button');
+(function(){const imgs=$$('#heroPhoto img');let i=0;if(reduce)return;setInterval(()=>{if(document.hidden)return;imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');$('#heroCap').textContent=imgs[i].dataset.cap;},6000);})();
+
+/* band drift */
+const band=$('#bandImg');
+if(!reduce){const f=()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=(innerHeight-r.top)/(innerHeight+r.height);band.style.transform=`translateY(${(-p*15).toFixed(2)}%)`;}};addEventListener('scroll',f,{passive:true});f();}
+})();
+</script>
+</body>
+</html>
