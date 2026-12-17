@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentor Network | ULIS LinkUp</title>
+<meta name="description" content="Kết nối với cựu sinh viên ULIS theo lĩnh vực, cố vấn 1:1 hoặc nhóm nhỏ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="sub">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- the one shape: a jigsaw piece (tab on top and right, notch on left) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="piece" clipPathUnits="objectBoundingBox">
+      <path d="M.15,.15H.40C.42,.15 .42,.12 .40,.10C.36,.06 .40,0 .50,0C.60,0 .64,.06 .60,.10C.58,.12 .58,.15 .60,.15H.85V.40C.85,.42 .88,.42 .90,.40C.94,.36 1,.40 1,.50C1,.60 .94,.64 .90,.60C.88,.58 .85,.58 .85,.60V.85H.15V.60C.15,.58 .18,.58 .20,.60C.24,.64 .30,.60 .30,.50C.30,.40 .24,.36 .20,.40C.18,.42 .15,.42 .15,.40Z"/>
+    </clipPath>
+    <symbol id="pc" viewBox="0 0 100 100"><path d="M15,15H40C42,15 42,12 40,10C36,6 40,0 50,0C60,0 64,6 60,10C58,12 58,15 60,15H85V40C85,42 88,42 90,40C94,36 100,40 100,50C100,60 94,64 90,60C88,58 85,58 85,60V85H15V60C15,58 18,58 20,60C24,64 30,60 30,50C30,40 24,36 20,40C18,42 15,42 15,40Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ULIS LinkUp, trang chủ">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pc" class="p1"/></svg>
+      ULIS LinkUp
+    </a>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="ve-du-an.html">Về dự án</a>
+      <a href="hoc-bong.html">Kho học bổng</a>
+      <a href="mentor.html" aria-current="page">Mentor Network</a>
+      <a href="buddy-career.html">Buddy &amp; Career</a>
+      <a href="tai-nguyen.html">Resource Center</a>
+      <a href="su-kien.html">Workshop &amp; Events</a>
+      <a href="lien-he.html">Liên hệ</a>
+    </nav>
+    <a class="btn" href="hoc-bong.html">Khám phá cơ hội</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Mở menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="phead" aria-labelledby="ph">
+  <div class="phead-txt">
+    <p class="crumb"><a href="index.html">Trang chủ</a> / Mentor Network</p>
+    <h1 id="ph" data-r>Mentor Network</h1>
+    <p class="lead" data-r style="--d:80ms">Cựu sinh viên và anh chị khóa trên sẵn sàng chia sẻ kinh nghiệm học bổng, nghề nghiệp. Chọn lĩnh vực, xem hồ sơ và gửi yêu cầu kết nối.</p>
+  </div>
+  <figure class="phead-pic"><img src="assets/workshop-huong-dan.jpg" alt="Một buổi hướng dẫn trực tiếp" style="object-position:60% 40%"><figcaption>Một buổi hướng dẫn trực tiếp</figcaption></figure>
+</section>
+<section class="sec" id="mentor" aria-labelledby="mt-h">
+  <div class="wrap">
+    <h2 id="mt-h" data-r style="margin-bottom:48px">Chọn người đi trước</h2>
+    <div class="mentor-stage" data-r>
+      <div class="plate" tabindex="0" aria-label="Chủ đề mentor hỗ trợ">
+        <div class="plate-in">
+          <div class="pic piece-clip" id="mPic"><img id="mImg" src="assets/ulis-dien-gia.jpg" alt="" loading="lazy"></div>
+          <div class="topics" id="mTopics"></div>
+        </div>
+      </div>
+      <div class="mentor-info">
+        <div class="tabs" role="tablist" aria-label="Lĩnh vực" id="mTabs"></div>
+        <div>
+          <h3 class="m-name" id="mName" style="font-family:var(--f-display);font-weight:700;color:var(--navy);letter-spacing:-.02em"></h3>
+          <p class="m-meta" id="mMeta"></p>
+          <p class="m-desc" id="mDesc"></p>
+          <ul class="m-facts" id="mFacts"></ul>
+        </div>
+        <div class="cells">
+          <button class="cell c1" id="mConnect">Kết nối ngay <span aria-hidden="true">→</span></button>
+          <button class="cell c2" id="mProfile">Xem hồ sơ đầy đủ <span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="roster" id="roster" aria-label="Danh sách mentor"></div>
+
+    <div class="reach">
+      <div>
+        <h2 data-r>How to Reach Out</h2>
+        <p class="lead" data-r style="--d:80ms">Lần đầu nhắn cho một anh chị khóa trên thường là phần khó nhất. Đây là bốn mẫu tin nhắn lịch sự, sửa lại cho đúng giọng của bạn rồi gửi.</p>
+      </div>
+      <div class="tpl" data-r style="--d:120ms">
+        <div class="tabs" role="tablist" aria-label="Loại tin nhắn" id="tplTabs"></div>
+        <div style="display:flex;gap:8px;margin-top:16px" role="group" aria-label="Ngôn ngữ">
+          <button class="chip" data-lang="vi" aria-pressed="true">Tiếng Việt</button><button class="chip" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <p class="tpl-text" id="tplText"></p>
+        <div class="tpl-foot"><span class="small" id="copyMsg" aria-live="polite">Thay phần trong [ngoặc vuông] bằng thông tin của bạn.</span><button class="btn alt" id="copyBtn">Sao chép mẫu</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><a class="next" href="buddy-career.html"><span>Trang tiếp theo</span><b>Buddy &amp; Career</b><i aria-hidden="true">→</i></a></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="mark" aria-label="ULIS LinkUp" role="img">
+      <div style="height:78%">L</div><div style="height:100%">i</div><div style="height:66%">n</div><div style="height:88%">k</div><div style="height:72%">U</div><div style="height:94%">p</div>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col"><h3>Khám phá</h3><ul><li><a href="hoc-bong.html">Kho học bổng</a></li><li><a href="hoc-bong.html#lich">Lịch hạn nộp</a></li><li><a href="tai-nguyen.html">Resource Center</a></li></ul></div>
+      <div class="foot-col"><h3>Kết nối</h3><ul><li><a href="mentor.html">Mentor Network</a></li><li><a href="buddy-career.html">Buddy &amp; Career</a></li><li><a href="su-kien.html">Workshop &amp; Events</a></li></ul></div>
+      <div class="foot-col"><h3>Dự án</h3><ul><li><a href="ve-du-an.html">Về ULIS LinkUp</a></li><li><a href="ve-du-an.html#doi-ngu">Nhóm 125</a></li><li><a href="ve-du-an.html#faq">Câu hỏi thường gặp</a></li></ul></div>
+      <div class="foot-col"><h3>Nguồn chính thức</h3><ul><li><a href="https://student.ulis.vnu.edu.vn/chuyenmuc/nguoi-hoc/hoc-bong/" target="_blank" rel="noopener">Chuyên mục Học bổng ULIS</a></li><li><a href="https://student.ulis.vnu.edu.vn/" target="_blank" rel="noopener">Phòng Đào tạo và Người học</a></li></ul></div>
+      <div class="foot-col wide">
+        <h3>ULIS LinkUp: The Missing Piece</h3>
+        <p>Cổng kết nối Học bổng &amp; Mạng lưới Cựu sinh viên ULIS. Nhóm 125, học phần FLF1007 Công nghệ thông tin và truyền thông, Trường Đại học Ngoại ngữ - ĐHQGHN.</p>
+        <p style="margin-top:10px"><a href="mailto:thutrangtran2207@gmail.com">thutrangtran2207@gmail.com</a> · <a href="tel:0965383913">0965 383 913</a></p>
+        <p style="margin-top:6px">Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội</p>
+      </div>
+    </div>
+    <div class="foot-last">
+      <p>An academic project developed by ULIS students. © 2026 Nhóm 125.</p>
+      <a class="btn light" href="#top">Về đầu trang</a>
+    </div>
+    <p class="credits">Ảnh: Trường Đại học Ngoại ngữ - ĐHQGHN qua <a href="https://student.ulis.vnu.edu.vn/" target="_blank" rel="noopener">student.ulis.vnu.edu.vn</a> (lễ trao học bổng, ULIS Career Hub); "Ulis.khoaphap2" của ULIS - VNU (CC BY-SA 3.0); "Nhà nội bộ A1" của Nlngchuong (CC BY-SA 4.0); "Canisius Economic Seminar, 11 May 2024" của Jeromi Mikhael (CC0); "Christ University focus group 6" của NSaad (WMF) (CC BY-SA 4.0); "Wikimedia Foundation Photography Collection 2023 004" (CC BY-SA 4.0); "North Dakota State University Wikipedia workshops, students 4" của Jami (Wiki Ed) (CC BY-SA 4.0); "Audience, Iain Stewart Lecture" của Biswarup Ganguly (CC BY 3.0); "Woman studies at a desk" của Shixart1985 (CC BY 2.0); "Notebook Books" của Suzy Hazelwood (CC0, StockSnap); "Books stacked in sunlight" (CC0, rawpixel); "Red jigsaw puzzle piece on green pieces" của Profpcde (CC0). Ảnh Wikimedia qua <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Video giới thiệu do Nhóm 125 thực hiện. Trang không sử dụng logo hay tuyên bố bảo trợ của Nhà trường.</p>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Về đầu trang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>
